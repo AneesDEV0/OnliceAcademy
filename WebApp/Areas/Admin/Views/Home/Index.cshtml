@@ -1,0 +1,430 @@
+﻿@model DashboardDto
+@using Data.Constants
+@using Infrastructre.Dtos.Dashboards
+@using Infrastructre.MvcResources
+@using WebApp.Extensions
+
+@{
+    ViewData["Title"] = Global.Dashboard;
+    var isRtl = System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft;
+
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+
+    var count = Model.NumberOfPendingSubscriptions;
+    string PendingSubscriptionsText;
+
+    switch (count)
+    {
+        case 0:
+            PendingSubscriptionsText = $"{count} {Global.Subscriptions}"; // جمع عام: اشتراكات
+            break;
+        case 1:
+            PendingSubscriptionsText = $"{count} {Global.Subscription}"; // مفرد: اشتراك
+            break;
+        case 2:
+            PendingSubscriptionsText = Global.Subscription_2; // مثنى: اشتراكين (بدون رقم)
+            break;
+        default:
+            PendingSubscriptionsText = $"{count} {Global.SubscriptionsIndefinite}"; // مثال: 3 اشتراكات
+            break;
+    }
+}
+<style>
+    .card-link:hover .text-gray-500 {
+        color: var(--bs-primary) !important;
+    }
+</style>
+
+@if (userPermissions.Contains(PermissionNames.HomePage.View))
+{
+    <div class="row g-5 g-xl-10">
+        <div class="col-xl-4 mb-xl-10">
+            <div class="card card-flush h-xl-100">
+                <div class="card-header rounded bgi-no-repeat bgi-size-cover bgi-position-y-top bgi-position-x-center align-items-start h-250px" style="background-image:url('assets/media/svg/shapes/top-green.png')">
+                    <h3 class="card-title align-items-start flex-column text-white pt-15">
+                        <span class="fw-bolder fs-2x mb-3">
+                            @Global.HelloWithComma <span id="user-full-name-dashboard">@Model.UserFullName</span>
+                        </span>
+                        <div class="fs-3 text-white d-flex">
+                            <span id="kt_typedjs_motivation"></span>
+                        </div>
+                    </h3>
+                </div>
+                <div class="card-body mt-n20">
+                    <div class="mt-n17 position-relative">
+                        <div class="row g-3 g-lg-6">
+                            <div class="col-6">
+                                <a href="Student/Index?isActive=true" class="card-link">
+                                    <div class="bg-gray-100 bg-opacity-70 rounded-2 px-6 py-5">
+                                        <div class="symbol symbol-30px me-5 mb-8">
+                                            <span class="symbol-label">
+                                                <span class="svg-icon svg-icon-2qx svg-icon-primary">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                        <path d="M16.0173 9H15.3945C14.2833 9 13.263 9.61425 12.7431 10.5963L12.154 11.7091C12.0645 11.8781 12.1072 12.0868 12.2559 12.2071L12.6402 12.5183C13.2631 13.0225 13.7556 13.6691 14.0764 14.4035L14.2321 14.7601C14.2957 14.9058 14.4396 15 14.5987 15H18.6747C19.7297 15 20.4057 13.8774 19.912 12.945L18.6686 10.5963C18.1487 9.61425 17.1285 9 16.0173 9Z" fill="currentColor" />
+                                                        <rect opacity="0.3" x="14" y="4" width="4" height="4" rx="2" fill="currentColor" />
+                                                        <path d="M4.65486 14.8559C5.40389 13.1224 7.11161 12 9 12C10.8884 12 12.5961 13.1224 13.3451 14.8559L14.793 18.2067C15.3636 19.5271 14.3955 21 12.9571 21H5.04292C3.60453 21 2.63644 19.5271 3.20698 18.2067L4.65486 14.8559Z" fill="currentColor" />
+                                                        <rect opacity="0.3" x="6" y="5" width="6" height="6" rx="3" fill="currentColor" />
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                        </div>
+                                        <div class="m-0">
+                                            <span class="text-gray-700 fw-boldest d-block fs-2qx lh-1 ls-n1 mb-1">@Model.NumberOfStudents</span>
+                                            <span class="text-gray-500 fw-bolder fs-4">@Global.Students</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="Course/Index" class="card-link">
+                                    <div class="bg-gray-100 bg-opacity-70 rounded-2 px-6 py-5">
+                                        <div class="symbol symbol-30px me-5 mb-8">
+                                            <span class="symbol-label">
+                                                <span class="svg-icon svg-icon-2qx svg-icon-primary">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                        <path d="M16.0077 19.2901L12.9293 17.5311C12.3487 17.1993 11.6407 17.1796 11.0426 17.4787L6.89443 19.5528C5.56462 20.2177 4 19.2507 4 17.7639V5C4 3.89543 4.89543 3 6 3H17C18.1046 3 19 3.89543 19 5V17.5536C19 19.0893 17.341 20.052 16.0077 19.2901Z" fill="currentColor" />
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                        </div>
+                                        <div class="m-0">
+                                            <span class="text-gray-700 fw-boldest d-block fs-2qx lh-1 ls-n1 mb-1">@Model.NumberOfCourses</span>
+                                            <span class="text-gray-500 fw-bolder fs-4">@Global.Courses</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="Subscription/Index?status=Active" class="card-link">
+                                    <div class="bg-gray-100 bg-opacity-70 rounded-2 px-6 py-5">
+                                        <div class="symbol symbol-30px me-5 mb-8">
+                                            <span class="symbol-label">
+                                                <span class="svg-icon svg-icon-2qx svg-icon-primary">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24">
+                                                        <path d="M10.0813 3.7242C10.8849 2.16438 13.1151 2.16438 13.9187 3.7242V3.7242C14.4016 4.66147 15.4909 5.1127 16.4951 4.79139V4.79139C18.1663 4.25668 19.7433 5.83365 19.2086 7.50485V7.50485C18.8873 8.50905 19.3385 9.59842 20.2758 10.0813V10.0813C21.8356 10.8849 21.8356 13.1151 20.2758 13.9187V13.9187C19.3385 14.4016 18.8873 15.491 19.2086 16.4951V16.4951C19.7433 18.1663 18.1663 19.7433 16.4951 19.2086V19.2086C15.491 18.8873 14.4016 19.3385 13.9187 20.2758V20.2758C13.1151 21.8356 10.8849 21.8356 10.0813 20.2758V20.2758C9.59842 19.3385 8.50905 18.8873 7.50485 19.2086V19.2086C5.83365 19.7433 4.25668 18.1663 4.79139 16.4951V16.4951C5.1127 15.491 4.66147 14.4016 3.7242 13.9187V13.9187C2.16438 13.1151 2.16438 10.8849 3.7242 10.0813V10.0813C4.66147 9.59842 5.1127 8.50905 4.79139 7.50485V7.50485C4.25668 5.83365 5.83365 4.25668 7.50485 4.79139V4.79139C8.50905 5.1127 9.59842 4.66147 10.0813 3.7242V3.7242Z" fill="currentColor" />
+                                                        <path d="M14.8563 9.1903C15.0606 8.94984 15.3771 8.9385 15.6175 9.14289C15.858 9.34728 15.8229 9.66433 15.6185 9.9048L11.863 14.6558C11.6554 14.9001 11.2876 14.9258 11.048 14.7128L8.47656 12.4271C8.24068 12.2174 8.21944 11.8563 8.42911 11.6204C8.63877 11.3845 8.99996 11.3633 9.23583 11.5729L11.3706 13.4705L14.8563 9.1903Z" fill="white" />
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                        </div>
+                                        <div class="m-0">
+                                            <span class="text-gray-700 fw-boldest d-block fs-2qx lh-1 ls-n1 mb-1">@Model.NumberOfSubscription</span>
+                                            <span class="text-gray-500 fw-bolder fs-4">@Global.Subscriptions</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="Category/Index" class="card-link">
+                                    <div class="bg-gray-100 bg-opacity-70 rounded-2 px-6 py-5">
+                                        <div class="symbol symbol-30px me-5 mb-8">
+                                            <span class="symbol-label">
+                                                <span class="svg-icon svg-icon-2qx svg-icon-primary">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                        <path opacity="0.3" d="M21.25 18.525L13.05 21.825C12.35 22.125 11.65 22.125 10.95 21.825L2.75 18.525C1.75 18.125 1.75 16.725 2.75 16.325L4.04999 15.825L10.25 18.325C10.85 18.525 11.45 18.625 12.05 18.625C12.65 18.625 13.25 18.525 13.85 18.325L20.05 15.825L21.35 16.325C22.35 16.725 22.35 18.125 21.25 18.525ZM13.05 16.425L21.25 13.125C22.25 12.725 22.25 11.325 21.25 10.925L13.05 7.62502C12.35 7.32502 11.65 7.32502 10.95 7.62502L2.75 10.925C1.75 11.325 1.75 12.725 2.75 13.125L10.95 16.425C11.65 16.725 12.45 16.725 13.05 16.425Z" fill="currentColor" />
+                                                        <path d="M11.05 11.025L2.84998 7.725C1.84998 7.325 1.84998 5.925 2.84998 5.525L11.05 2.225C11.75 1.925 12.45 1.925 13.15 2.225L21.35 5.525C22.35 5.925 22.35 7.325 21.35 7.725L13.05 11.025C12.45 11.325 11.65 11.325 11.05 11.025Z" fill="currentColor" />
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                        </div>
+                                        <div class="m-0">
+                                            <span class="text-gray-700 fw-boldest d-block fs-2qx lh-1 ls-n1 mb-1">@Model.NumberOfCategories</span>
+                                            <span class="text-gray-500 fw-bolder fs-4">@Global.Categories</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-xl-8 mb-5 mb-xl-10">
+            <!--begin::Tables widget 12-->
+            <div class="card card-flush h-xl-100">
+                <!--begin::Header-->
+                <div class="card-header pt-4">
+                    <!--begin::Title-->
+                    <h3 class="card-title align-items-start flex-column">
+                        <span class="card-label fw-bolder text-gray-800 fs-3">@Global.TheLatestCourses</span>
+                        <span class="text-gray-400 mt-1 fw-bold fs-6">@Global.Latest5Courses</span>
+                    </h3>
+                    <!--end::Title-->
+                    <!--begin::Toolbar-->
+                    <div class="card-toolbar">
+                        <a href="Course/Index" class="btn btn-sm btn-light fw-bolder fs-6">@Global.AllCourses</a>
+                    </div>
+                    <!--end::Toolbar-->
+                </div>
+                <!--end::Header-->
+                <!--begin::Body-->
+                <div class="card-body pb-2 pt-4">
+                    <!--begin::Table container-->
+                    <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
+                            <!--begin::Table head-->
+                            <thead>
+                                <tr class="fs-5 fw-bolder text-gray-400 border-bottom-0">
+                                    <th class="p-0 pb-3 min-w-100px text-start">@Global.Course</th>
+                                    <th class="p-0 pb-3 min-w-100px text-end">@Global.Price</th>
+                                    <th class="p-0 pb-3 min-w-125px text-end">@Global.Teacher</th>
+                                    <th class="p-0 pb-3 min-w-100px text-end">@Global.Category</th>
+                                    <th class="p-0 pb-3 w-80px text-end">@Global.View</th>
+                                </tr>
+                            </thead>
+                            <!--end::Table head-->
+                            <!--begin::Table body-->
+                            <tbody>
+                                @if (Model.LatestCourses.Any())
+                                {
+                                    var bgColors = new[] { "bg-info", "bg-warning", "bg-success", "bg-danger", "bg-primary" };
+                                    int i = 0;
+
+                                    @foreach (var course in Model.LatestCourses)
+                                    {
+                                        var colorClass = bgColors[i % bgColors.Length];
+                                        <tr>
+                                            <td>
+                                                <div class="position-relative ps-6 pe-3 py-2">
+                                                    <div class="position-absolute start-0 top-0 w-4px h-100 rounded-2 @colorClass"></div>
+                                                    <a href="Course/Details/@course.Id" class="mb-1 text-dark text-hover-primary fs-4 fw-bolder">@course.Name</a>
+                                                    <div class="fs-5 text-muted fw-bolder"></div>
+                                                </div>
+                                            </td>
+                                            <td class="text-end pe-0">
+                                                <span class="text-gray-600 fw-bolder fs-5">@course.Price</span>
+                                            </td>
+                                            <td class="pe-0">
+                                                <div class="d-flex align-items-center justify-content-end">
+
+                                                    @if (!string.IsNullOrWhiteSpace(course.TeacherPhotoPath))
+                                                    {
+                                                        <div class="symbol symbol-30px border me-5">
+                                                            <img src="@course.TeacherPhotoPath" alt="@course.TeacherName" />
+                                                        </div>
+                                                    }
+                                                    <span class="text-gray-600 fw-bolder d-block fs-5">@course.TeacherName</span>
+                                                </div>
+                                            </td>
+                                            <td class="text-end pe-0">
+                                                <span class="text-gray-600 fw-bolder fs-5">@course.Category.Name</span>
+                                            </td>
+                                            <td class="text-end">
+                                                @if (userPermissions.Contains(PermissionNames.Courses.Edit))
+                                                {
+                                                    <a href="Course/Edit/@course.Id" class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px">
+                                                        <span class="svg-icon svg-icon-5 svg-icon-gray-700">
+                                                            @if (isRtl)
+                                                            {
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                                    <path d="M9.60001 11H21C21.6 11 22 11.4 22 12C22 12.6 21.6 13 21 13H9.60001V11Z" fill="currentColor" />
+                                                                    <path opacity="0.3" d="M9.6 20V4L2.3 11.3C1.9 11.7 1.9 12.3 2.3 12.7L9.6 20Z" fill="currentColor" />
+                                                                </svg>
+                                                            }
+                                                            else
+                                                            {
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                                    <path d="M14.4 11H3C2.4 11 2 11.4 2 12C2 12.6 2.4 13 3 13H14.4V11Z" fill="currentColor" />
+                                                                    <path opacity="0.3" d="M14.4 20V4L21.7 11.3C22.1 11.7 22.1 12.3 21.7 12.7L14.4 20Z" fill="currentColor" />
+                                                                </svg>
+                                                            }
+                                                        </span>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a class="disabled btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px">
+                                                        <span class="svg-icon svg-icon-5 svg-icon-gray-700">
+                                                            @if (isRtl)
+                                                            {
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                                    <path d="M9.60001 11H21C21.6 11 22 11.4 22 12C22 12.6 21.6 13 21 13H9.60001V11Z" fill="currentColor" />
+                                                                    <path opacity="0.3" d="M9.6 20V4L2.3 11.3C1.9 11.7 1.9 12.3 2.3 12.7L9.6 20Z" fill="currentColor" />
+                                                                </svg>
+                                                            }
+                                                            else
+                                                            {
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                                    <path d="M14.4 11H3C2.4 11 2 11.4 2 12C2 12.6 2.4 13 3 13H14.4V11Z" fill="currentColor" />
+                                                                    <path opacity="0.3" d="M14.4 20V4L21.7 11.3C22.1 11.7 22.1 12.3 21.7 12.7L14.4 20Z" fill="currentColor" />
+                                                                </svg>
+                                                            }
+                                                        </span>
+                                                    </a>
+                                                }
+                                                
+                                            </td>
+                                        </tr>
+
+                                        i++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted fw-bolder fs-6">@Global.NoCoursesAvailableAtTheMoment</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <!--end::Table body-->
+                        </table>
+                    </div>
+                    <!--end::Table-->
+                </div>
+                <!--end: Card Body-->
+            </div>
+            <!--end::Tables widget 12-->
+            @*         <div class="card h-xl-100 ">
+            <div class="card-header border-0 pt-7">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="card-label fw-bolder text-dark">@Global.TheLatestCourses</span>
+                    <span class="text-muted mt-2 fw-bold fs-7">@Global.Latest6Courses</span>
+                </h3>
+                <div class="card-toolbar">
+                    <a href="Course/Index" class="btn btn-sm btn-light">@Global.AllCourses</a>
+                </div>
+            </div>
+            <div class="card-body pt-0  pb-0">
+
+                @if (Model.LatestCourses != null && Model.LatestCourses.Any())
+                {
+                    var bgColors = new[] { "bg-primary", "bg-success", "bg-info", "bg-warning", "bg-danger", "bg-dark" };
+                    int i = 0;
+
+                    foreach (var course in Model.LatestCourses)
+                    {
+                        var colorClass = bgColors[i % bgColors.Length];
+                        <div class="d-flex flex-stack pt-0">
+                            <div class="symbol symbol-40px me-4  ">
+                                <div class="symbol-label fs-2 fw-bold @colorClass  text-inverse-danger">@course.Name.Substring(0, 1).ToUpper()</div>
+                            </div>
+                            <div class="d-flex align-items-center flex-row-fluid flex-wrap">
+                                <div class="flex-grow-1 me-2">
+                                <a href="Course/Index" class="text-gray-800 text-hover-primary fs-6 fw-bolder">@course.Name</a>
+                                <span class="text-muted fw-bold d-block fs-7"> @Global.Price: @course.Price</span>
+                            </div>
+                            <a href="Course/Index" class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px">
+                                <span class="svg-icon svg-icon-2">
+                                    @if (isRtl)
+                                    {
+                                        <svg xmlns="http://www.w3.org/2000/svg" transform="rotate(-180 -0-0)" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect opacity="0.5" x="18" y="13" width="13" height="2" rx="1" transform="rotate(-180 18 13)" fill="currentColor" />
+                                            <path d="M15.4343 12.5657L11.25 16.75C10.8358 17.1642 10.8358 17.8358 11.25 18.25C11.6642 18.6642 12.3358 18.6642 12.75 18.25L18.2929 12.7071C18.6834 12.3166 18.6834 11.6834 18.2929 11.2929L12.75 5.75C12.3358 5.33579 11.6642 5.33579 11.25 5.75C10.8358 6.16421 10.8358 6.83579 11.25 7.25L15.4343 11.4343C15.7467 11.7467 15.7467 12.2533 15.4343 12.5657Z" fill="currentColor" />
+                                        </svg>
+                                    }
+                                    else
+                                    {
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect opacity="0.5" x="18" y="13" width="13" height="2" rx="1" transform="rotate(-180 18 13)" fill="currentColor" />
+                                            <path d="M15.4343 12.5657L11.25 16.75C10.8358 17.1642 10.8358 17.8358 11.25 18.25C11.6642 18.6642 12.3358 18.6642 12.75 18.25L18.2929 12.7071C18.6834 12.3166 18.6834 11.6834 18.2929 11.2929L12.75 5.75C12.3358 5.33579 11.6642 5.33579 11.25 5.75C10.8358 6.16421 10.8358 6.83579 11.25 7.25L15.4343 11.4343C15.7467 11.7467 15.7467 12.2533 15.4343 12.5657Z" fill="currentColor" />
+                                        </svg>
+                                    }
+                                </span>
+                            </a>
+                        </div>
+                        <div class="separator separator-dashed my-4 "></div>
+                    </div>
+                    i++;
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <p class="text-muted text-center">@Global.NoCoursesAvailableAtTheMoment</p>
+                </div>
+            }
+            </div>
+        </div>
+ *@    </div>
+    </div>
+    <div class="row g-5 g-xl-10 px-5">
+        <!--begin::Engage widget 4-->
+        <div class="card" style="background: #1C325E;">
+            <!--begin::Body-->
+            <div class="card-body d-flex ps-xl-15">
+                <!--begin::Action-->
+                <div class="m-0">
+                    <!--begin::Title-->
+                    <div class="position-relative fs-2x z-index-2 fw-bolder text-white mb-7">
+                        <span class="me-2">
+                            @Global.YouHave
+                            <span class="position-relative d-inline-block text-warning">
+                                <a href="Subscription/Index?status=PendingPayment" class="text-warning opacity-75-hover">@PendingSubscriptionsText</a>
+                                <!--begin::Separator-->
+                                <span class="position-absolute opacity-50 bottom-0 start-0 border-4 border-warning border-bottom w-100"></span>
+                                <!--end::Separator-->
+                            </span>
+                        </span>@Global.AwaitingPaymentConfirmation_
+                        <br />@Global.PleaseConfirmToEnsureTimelyActivationOfSubscriptions
+                    </div>
+                    <!--end::Title-->
+                    <!--begin::Action-->
+                    <div class="mb-3">
+                        <a href='Subscription/Index?status=PendingPayment' class="btn btn-warning fw-bolder fs-4">@Global.ViewSubscriptions</a>
+                    </div>
+                    <!--begin::Action-->
+                </div>
+                <!--begin::Action-->
+                <!--begin::Illustration-->
+                <img src="assets/media/illustrations/sigma-1/17-dark.png" class="position-absolute me-3 bottom-0 end-0 h-200px" alt="" />
+                <!--end::Illustration-->
+            </div>
+            <!--end::Body-->
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <!--begin::Heading-->
+            <div class="card-px text-center pt-10">
+                <h2 class="fs-2x fw-bolder mb-0">@Global.WelcomeToIqraaAcademy</h2>
+                <p class="text-gray-600 fs-4 fw-bold py-7 mb-0">
+                    @Global.NoPermissionToViewPage
+                    <br>
+                    @Global.UseSidebarToNavigate
+                </p>
+            </div>
+            <!--end::Heading-->
+            <!--begin::Illustration-->
+            <div class="text-center mb-5 px-5">
+                <img src="assets/media/illustrations/sigma-1/13.png" alt="" class="mw-100 h-200px h-sm-300px">
+            </div>
+            <!--end::Illustration-->
+        </div>
+        <!--end::Card body-->
+    </div>
+}
+
+@section scripts
+{
+    <script src="assets/plugins/custom/typedjs/typedjs.bundle.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var options = {
+                strings: [
+                    "@Global.EveryNewDayIsAnOpportunityToAchieveANewGoal_",
+                    "@Global.WithYourLeadership_SuccessesBegin_",
+                    "@Global.ASuccessfulLeaderSeesOpportunities_NotObstacles_",
+                    "@Global.EveryDecisionYouMakeMakesADifferenceInAStudent_sLife_",
+                    "@Global.TowardsABetterAcademicFuture__WeWorkTogether_"
+                ],
+                typeSpeed: 40,
+                backSpeed: 20,
+                backDelay: 2000,
+                startDelay: 500,
+                loop: true,
+                smartBackspace: true
+            };
+
+            new Typed("#kt_typedjs_motivation", options);
+        });
+    </script>
+
+
+}

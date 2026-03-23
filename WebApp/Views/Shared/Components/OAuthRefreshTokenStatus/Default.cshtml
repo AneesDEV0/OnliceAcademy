@@ -1,0 +1,30 @@
+﻿@model bool
+@using Data.Constants
+@using Infrastructre.MvcResources
+
+@if (!Model)
+{
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+
+    <div class="d-flex align-items-center ms-1 ms-lg-3" style="height: 100%;">
+        <div class="alert alert-warning py-2 px-3 mb-0 d-flex align-items-center justify-content-between text-sm" role="alert" style="font-size: 0.875rem;">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill text-warning me-2 fs-4"></i>
+                <span class="fs-6">@Global.VideoServiceIntegrationIssue</span>
+            </div>
+            @if (userPermissions.Contains(PermissionNames.Contents.AuthorizeYoutube))
+            {
+                <a href="/UploadVideos/AuthorizeYoutube" class="btn btn-sm btn-danger fs-6 fw-bolder ms-3">
+                    @Global.Reauthorize
+                </a>
+            }
+            else
+            {
+                <button disabled class="btn btn-sm btn-danger fs-6 fw-bolder ms-3">
+                    @Global.Reauthorize
+                </button>
+            }
+        </div>
+    </div>
+
+}

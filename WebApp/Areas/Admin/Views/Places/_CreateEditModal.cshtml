@@ -1,0 +1,96 @@
+﻿@model WebApp.ViewModel.Places.CreateEditPlaceVM
+@using Infrastructre.MvcResources
+@using Data.Enums
+
+@{
+    var isNew = Model == null || Model.Place.Id == 0;
+    var selectStatus = isNew ? "selected" : "";
+}
+
+<div class="modal-header">
+    <div class="modal-title fw-bolder fs-3">
+        <span class="card-icon text-dark me-2">
+            <span class="svg-icon svg-icon-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path opacity="0.3" d="M18.0624 15.3453L13.1624 20.7453C12.5624 21.4453 11.5624 21.4453 10.9624 20.7453L6.06242 15.3453C4.56242 13.6453 3.76242 11.4453 4.06242 8.94534C4.56242 5.34534 7.46242 2.44534 11.0624 2.04534C15.8624 1.54534 19.9624 5.24534 19.9624 9.94534C20.0624 12.0453 19.2624 13.9453 18.0624 15.3453Z" fill="currentColor"></path>
+                    <path d="M12.0624 13.0453C13.7193 13.0453 15.0624 11.7022 15.0624 10.0453C15.0624 8.38849 13.7193 7.04535 12.0624 7.04535C10.4056 7.04535 9.06241 8.38849 9.06241 10.0453C9.06241 11.7022 10.4056 13.0453 12.0624 13.0453Z" fill="currentColor"></path>
+                </svg>
+            </span>
+        </span>
+        @if (isNew)
+        {
+            @Global.AddNewPlace
+        }
+        else
+        {
+            @Global.EditPlace
+        }
+    </div>
+    <!--begin::Close-->
+    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+        <span class="svg-icon svg-icon-2x">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="currentColor"></rect>
+                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="currentColor"></rect>
+            </svg>
+        </span>
+    </div>
+    <!--end::Close-->
+</div>
+<div class="modal-body">
+    <form id="form">
+        <!--begin::Validation Alert-->
+        @await Html.PartialAsync("_ValidationAlert")
+        <!--end::Validation Alert-->
+        @if (!isNew)
+        {
+            <input type="hidden" asp-for="Place.Id" name="Id" />
+        }
+        <div class="row form-group mb-5">
+            <div class="col-md-4 text-center">
+                <label class="control-label fw-bolder mt-2 fs-4 required">@Global.Name</label>
+            </div>
+            <div class="col-md-8">
+                <input required name="Name" asp-for="Place.Name" type="text" placeholder="@Global.Name" class="form-control form-control-solid" />
+            </div>
+        </div>
+
+        <div class="row form-group mb-5">
+            <div class="col-md-4 text-center">
+                <label class="control-label fw-bolder mt-2 fs-4 required">@Global.AddressType</label>
+            </div>
+            <div class="col-md-8">
+                <select required name="Type" 
+                        asp-for="Place.Type"
+                        asp-items="Html.GetEnumSelectList<PlaceType>()"
+                        class="addressTypeSelect form-select form-select-solid fs-5" 
+                        data-dropdown-css-class="fs-5" 
+                        data-control="select2" 
+                        data-dropdown-parent="#modal" 
+                        data-hide-search="true">
+                    <option value="-1" disabled>@Global.Select @Global.AddressType</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row form-group mb-5" id="countryRow">
+            <div class="col-md-4 text-center">
+                <label class="control-label fw-bolder mt-2 fs-4">@Global.Country</label>
+            </div>
+            <div class="col-md-8">
+                <select name="CountryId" asp-for="Place.CountryId" class="form-select form-select-solid me-3" data-control="select2" data-dropdown-parent="#modal" data-dropdown-css-class="fs-4">
+                    <option value="" selected="@selectStatus" disabled>@Global.Select @Global.Country</option>
+                    @foreach (var item in Model.Countries)
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-light fw-bolder fs-4" data-bs-dismiss="modal">@Global.Close</button>
+            <button type="submit" class="btn btn-primary btnSubmit fw-bolder fs-4">@Global.Save</button>
+        </div>
+    </form>
+</div>

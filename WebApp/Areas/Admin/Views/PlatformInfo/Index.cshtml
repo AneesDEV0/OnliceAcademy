@@ -1,0 +1,340 @@
+﻿@using Data.Constants
+@using Infrastructre.MvcResources
+@model Infrastructre.Dtos.PlatformInfo.PlatformInfoDto
+
+@{
+    ViewData["Title"] = Global.AcademyInformation;
+
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+
+    bool canEdit = userPermissions.Contains(PermissionNames.AcademyInformation.Edit);
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title fw-bolder fs-2">
+            <span class="card-icon">
+                <span class="svg-icon svg-icon-1 text-dark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path opacity="0.3" d="M7 20.5L2 17.6V11.8L7 8.90002L12 11.8V17.6L7 20.5ZM21 20.8V18.5L19 17.3L17 18.5V20.8L19 22L21 20.8Z" fill="currentColor" />
+                        <path d="M22 14.1V6L15 2L8 6V14.1L15 18.2L22 14.1Z" fill="currentColor" />
+                    </svg>
+                </span>
+            </span>
+            @ViewData["Title"]
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        @foreach (var infoSection in Enum.GetValues(typeof(WebApp.Enums.PlatformInfoSection)).Cast<WebApp.Enums.PlatformInfoSection>())
+        {
+            var sectionName = infoSection switch
+            {
+                WebApp.Enums.PlatformInfoSection.TermsAndConditions => Global.TermsAndConditions,
+                WebApp.Enums.PlatformInfoSection.AboutUs => Global.AboutUs,
+                WebApp.Enums.PlatformInfoSection.ContactUs => Global.ContactUs,
+                _ => ""
+            };
+
+            var content = infoSection switch
+            {
+                WebApp.Enums.PlatformInfoSection.TermsAndConditions => Model.TermsAndConditions,
+                WebApp.Enums.PlatformInfoSection.AboutUs => Model.AboutUs,
+                WebApp.Enums.PlatformInfoSection.ContactUs => Model.ContactUs,
+                _ => ""
+            };
+
+            <div class="mb-10">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4>@sectionName</h4>
+                    <button @(canEdit ? "" : "disabled") class="fs-5 fw-bolder btn btn-sm btn-primary openModal" data-section="@infoSection">
+                        <span class="svg-icon svg-icon-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path opacity="0.3" d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z" fill="currentColor" />
+                                <path d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z" fill="currentColor" />
+                            </svg>
+                        </span>
+                        @Global.Edit
+                    </button>
+                </div>
+                <div class="p-3 border rounded bg-light mt-3 text-muted">
+                    @if (string.IsNullOrWhiteSpace(content))
+                    {
+                        <span class="d-flex align-items-center">
+                            <i class="bi bi-info-circle-fill me-2"></i>
+                            @Global.NoResultsFound
+                        </span>
+                    }
+                    else
+                    {
+                        @Html.Raw(content)
+                    }
+                </div>
+
+            </div>
+
+        }
+
+        <form id="editWhatsAppSupportForm">
+            @await Html.PartialAsync("_ValidationAlert")
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-inline-flex align-items-center gap-2">
+                    <span class="svg-icon svg-icon-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                            <path fill="#63E6BE" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                        </svg>
+                    </span>
+                    <span class="fs-4 fw-bolder">@Global.WhatsAppSupport</span>
+                </div>
+                <button id="editWhatsAppSupportButton" type="submit" @(canEdit ? "" : "disabled") class="fs-5 fw-bolder btn btn-sm btn-primary btnSubmit">
+                    <span class="svg-icon svg-icon-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path opacity="0.3" d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z" fill="currentColor" />
+                            <path d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z" fill="currentColor" />
+                        </svg>
+                    </span>
+                    @Global.Edit
+                </button>
+            </div>
+
+            <div class="mb-3">
+                <p class="text-muted ts-5">
+                    @Global.InsertWhatsAppNumberWithoutPlus <strong>+</strong><br>
+                    @Global.Example: <code>972599123456</code>
+                </p>
+            </div>
+
+            <div class="col-md-8 mb-3">
+                <input type="text"
+                       id="whatsAppInput"
+                       name="WhatsAppSupport"
+                       asp-for="WhatsAppSupport"
+                       class="form-control form-control-solid"
+                       placeholder="97xxxxxxxxxx"
+                       inputmode="numeric"
+                       pattern="[0-9]*"
+                       maxlength="15"
+                       required />
+            </div>
+
+            <span id="whatsAppSupportLabel" class="d-none">@Global.CurrentWhatsAppSupportLinkToCheck:</span>
+
+            <div id="currentWhatsAppLink">
+                @if (!string.IsNullOrWhiteSpace(Model.WhatsAppSupport))
+                {
+                    string currentWhatsAppSupport = $"https://wa.me/{Model.WhatsAppSupport}";
+
+                    <a href="@currentWhatsAppSupport" target="_blank">
+                        @Global.CurrentWhatsAppSupportLinkToCheck: @currentWhatsAppSupport
+                    </a>
+                }
+            </div>
+
+        </form>
+
+        <form id="editFacebookLinkForm">
+            @await Html.PartialAsync("_ValidationAlert")
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-inline-flex align-items-center gap-2">
+                    <span class="svg-icon svg-icon-4">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.5 0H2.5C1.12125 0 0 1.12125 0 2.5V17.5C0 18.8787 1.12125 20 2.5 20H17.5C18.8787 20 20 18.8787 20 17.5V2.5C20 1.12125 18.8787 0 17.5 0Z" fill="#1976D2" />
+                            <path d="M16.875 10H13.75V7.5C13.75 6.81 14.31 6.875 15 6.875H16.25V3.75H13.75C11.6788 3.75 10 5.42875 10 7.5V10H7.5V13.125H10V20H13.75V13.125H15.625L16.875 10Z" fill="#FAFAFA" />
+                        </svg>
+                    </span>
+                    <span class="fs-4 fw-bolder">@Global.AcademyFacebookLink</span>
+                </div>
+                <button id="editFacebookLinkButton" type="submit" @(canEdit ? "" : "disabled") class="fs-5 fw-bolder btn btn-sm btn-primary btnSubmit">
+                    <span class="svg-icon svg-icon-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path opacity="0.3" d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z" fill="currentColor" />
+                            <path d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z" fill="currentColor" />
+                        </svg>
+                    </span>
+                    @Global.Edit
+                </button>
+            </div>
+
+            <div class="col-md-8 mb-3">
+                <input type="text"
+                       id="FacebookLinkInput"
+                       name="FacebookLink"
+                       asp-for="FacebookLink"
+                       class="form-control form-control-solid"
+                       placeholder="@Global.AcademyFacebookLink" />
+            </div>
+
+            <div id="currentFacebookLink">
+                @if (!string.IsNullOrWhiteSpace(Model.FacebookLink))
+                {
+                    <a href="@Model.FacebookLink" target="_blank">
+                        @Model.FacebookLink
+                    </a>
+                }
+            </div>
+
+        </form>
+
+        <form id="editInstagramLinkForm">
+            @await Html.PartialAsync("_ValidationAlert")
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-inline-flex align-items-center gap-2">
+                    <span class="svg-icon svg-icon-4">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.375 0H5.625C2.51888 0 0 2.51888 0 5.625V12.375C0 15.4811 2.51888 18 5.625 18H12.375C15.4811 18 18 15.4811 18 12.375V5.625C18 2.51888 15.4811 0 12.375 0ZM16.3125 12.375C16.3125 14.5463 14.5463 16.3125 12.375 16.3125H5.625C3.45375 16.3125 1.6875 14.5463 1.6875 12.375V5.625C1.6875 3.45375 3.45375 1.6875 5.625 1.6875H12.375C14.5463 1.6875 16.3125 3.45375 16.3125 5.625V12.375Z" fill="url(#paint0_linear)" />
+                            <path d="M9 4.5C6.51487 4.5 4.5 6.51487 4.5 9C4.5 11.4851 6.51487 13.5 9 13.5C11.4851 13.5 13.5 11.4851 13.5 9C13.5 6.51487 11.4851 4.5 9 4.5ZM9 11.8125C7.44975 11.8125 6.1875 10.5503 6.1875 9C6.1875 7.44863 7.44975 6.1875 9 6.1875C10.5503 6.1875 11.8125 7.44863 11.8125 9C11.8125 10.5503 10.5503 11.8125 9 11.8125Z" fill="url(#paint1_linear)" />
+                            <path d="M13.8374 4.76224C14.1686 4.76224 14.437 4.49378 14.437 4.16261C14.437 3.83145 14.1686 3.56299 13.8374 3.56299C13.5063 3.56299 13.2378 3.83145 13.2378 4.16261C13.2378 4.49378 13.5063 4.76224 13.8374 4.76224Z" fill="url(#paint2_linear)" />
+                            <defs>
+                                <linearGradient id="paint0_linear" x1="1.64773" y1="16.3524" x2="16.3523" y2="1.64762" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFC107" />
+                                    <stop offset="0.507" stop-color="#F44336" />
+                                    <stop offset="0.99" stop-color="#9C27B0" />
+                                </linearGradient>
+                                <linearGradient id="paint1_linear" x1="5.81811" y1="12.1819" x2="12.1819" y2="5.81811" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFC107" />
+                                    <stop offset="0.507" stop-color="#F44336" />
+                                    <stop offset="0.99" stop-color="#9C27B0" />
+                                </linearGradient>
+                                <linearGradient id="paint2_linear" x1="13.4135" y1="4.58668" x2="14.2614" y2="3.73866" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFC107" />
+                                    <stop offset="0.507" stop-color="#F44336" />
+                                    <stop offset="0.99" stop-color="#9C27B0" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    <span class="fs-4 fw-bolder">@Global.AcademyInstagramLink</span>
+                </div>
+                <button id="editInstagramLinkButton" type="submit" @(canEdit ? "" : "disabled") class="fs-5 fw-bolder btn btn-sm btn-primary btnSubmit">
+                    <span class="svg-icon svg-icon-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path opacity="0.3" d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z" fill="currentColor" />
+                            <path d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z" fill="currentColor" />
+                        </svg>
+                    </span>
+                    @Global.Edit
+                </button>
+            </div>
+
+            <div class="col-md-8 mb-3">
+                <input type="text"
+                       id="InstagramLinkInput"
+                       name="InstagramLink"
+                       asp-for="InstagramLink"
+                       class="form-control form-control-solid"
+                       placeholder="@Global.AcademyInstagramLink" />
+            </div>
+
+            <div id="currentInstagramLink">
+                @if (!string.IsNullOrWhiteSpace(Model.InstagramLink))
+                {
+                    <a href="@Model.InstagramLink" target="_blank">
+                        @Model.InstagramLink
+                    </a>
+                }
+            </div>
+
+        </form>
+
+        <form id="editTelegramLinkForm">
+            @await Html.PartialAsync("_ValidationAlert")
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-inline-flex align-items-center gap-2">
+                    <span class="svg-icon svg-icon-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
+                            <path fill="#74C0FC" d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z" />
+                        </svg>
+                    </span>
+                    <span class="fs-4 fw-bolder">@Global.AcademyTelegramLink</span>
+                </div>
+                <button id="editTelegramLinkButton" type="submit" @(canEdit ? "" : "disabled") class="fs-5 fw-bolder btn btn-sm btn-primary btnSubmit">
+                    <span class="svg-icon svg-icon-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path opacity="0.3" d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z" fill="currentColor" />
+                            <path d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z" fill="currentColor" />
+                        </svg>
+                    </span>
+                    @Global.Edit
+                </button>
+            </div>
+
+            <div class="col-md-8 mb-3">
+                <input type="text"
+                       id="TelegramLinkInput"
+                       name="TelegramLink"
+                       asp-for="TelegramLink"
+                       class="form-control form-control-solid"
+                       placeholder="@Global.AcademyTelegramLink" />
+            </div>
+
+            <div id="currentTelegramLink">
+                @if (!string.IsNullOrWhiteSpace(Model.TelegramLink))
+                {
+                    <a href="@Model.TelegramLink" target="_blank">
+                        @Model.TelegramLink
+                    </a>
+                }
+            </div>
+
+        </form>
+
+        <form id="editYouTubeChannelLinkForm">
+            @await Html.PartialAsync("_ValidationAlert")
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-inline-flex align-items-center gap-2">
+                    <span class="svg-icon svg-icon-4">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 11.9478V11.9483C1.00961 12.2147 1.01281 12.4827 1.07251 12.7474C1.13605 13.0275 1.22687 13.3006 1.40013 13.5548C1.63439 13.8989 1.95509 14.1896 2.36225 14.4268C2.65381 14.5972 2.97234 14.7325 3.32494 14.8179C3.83902 14.9422 4.36943 14.9898 4.90759 14.9921C5.24335 14.9937 5.57891 15 5.9148 14.9989C8.35401 14.9913 10.7933 15.0121 13.2326 14.9877C13.5563 14.9844 13.8747 14.9548 14.1924 14.9112C14.8012 14.8277 15.3393 14.6328 15.7997 14.3252C16.3363 13.9666 16.6983 13.5276 16.8618 12.9979C16.9687 12.6516 16.9955 12.3003 17 11.9478V11.8774C17 11.8502 16.9862 5.88732 16.9849 5.8085C16.9814 5.59201 16.96 5.37711 16.9059 5.16408C16.84 4.90449 16.7469 4.65153 16.5811 4.41671C16.4059 4.16854 16.1865 3.94548 15.915 3.7505C15.4993 3.45179 15.0197 3.24058 14.461 3.12884C13.9567 3.02803 13.4421 3.00557 12.9238 3.00595C12.9221 3.0042 12.9211 3.00214 12.9209 3H5.07624C5.07624 3.00202 5.07624 3.00398 5.07579 3.00595C4.7816 3.00998 4.48703 3.0083 4.19438 3.03552C3.8738 3.06538 3.55623 3.11035 3.25282 3.19436C2.77487 3.32684 2.35956 3.5332 2.00484 3.80877C1.60292 4.12078 1.31949 4.48184 1.16935 4.90219C1.03516 5.27722 1.00596 5.6597 1.00525 6.04491" fill="white" />
+                            <path d="M9.39878 15.9817L5.70588 15.9057C4.5102 15.8793 3.31154 15.9321 2.13931 15.6579C0.356065 15.2483 0.229734 13.2399 0.097542 11.5553C-0.0846053 9.18684 -0.0140906 6.77543 0.329645 4.42677C0.523695 3.10893 1.28736 2.32257 2.46834 2.237C6.45503 1.92645 10.4682 1.96325 14.4461 2.10813C14.8662 2.12141 15.2892 2.19401 15.7034 2.27664C17.7483 2.67966 17.7981 4.95561 17.9307 6.87154C18.0629 8.80724 18.007 10.7529 17.7544 12.6754C17.5517 14.2672 17.1638 15.6021 15.5271 15.7309C13.4764 15.8994 11.4728 16.0351 9.41636 15.9919C9.41645 15.9817 9.40464 15.9817 9.39878 15.9817ZM7.22771 11.9517C8.77308 10.954 10.289 9.973 11.8255 8.98203C10.2772 7.98438 8.76424 7.00335 7.22771 6.01238V11.9517Z" fill="#FF0000" />
+                        </svg>
+                    </span>
+                    <span class="fs-4 fw-bolder">@Global.AcademyYouTubeChannelLink</span>
+                </div>
+                <button id="editYouTubeChannelLinkButton" type="submit" @(canEdit ? "" : "disabled") class="fs-5 fw-bolder btn btn-sm btn-primary btnSubmit">
+                    <span class="svg-icon svg-icon-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path opacity="0.3" d="M21.4 8.35303L19.241 10.511L13.485 4.755L15.643 2.59595C16.0248 2.21423 16.5426 1.99988 17.0825 1.99988C17.6224 1.99988 18.1402 2.21423 18.522 2.59595L21.4 5.474C21.7817 5.85581 21.9962 6.37355 21.9962 6.91345C21.9962 7.45335 21.7817 7.97122 21.4 8.35303ZM3.68699 21.932L9.88699 19.865L4.13099 14.109L2.06399 20.309C1.98815 20.5354 1.97703 20.7787 2.03189 21.0111C2.08674 21.2436 2.2054 21.4561 2.37449 21.6248C2.54359 21.7934 2.75641 21.9115 2.989 21.9658C3.22158 22.0201 3.4647 22.0084 3.69099 21.932H3.68699Z" fill="currentColor" />
+                            <path d="M5.574 21.3L3.692 21.928C3.46591 22.0032 3.22334 22.0141 2.99144 21.9594C2.75954 21.9046 2.54744 21.7864 2.3789 21.6179C2.21036 21.4495 2.09202 21.2375 2.03711 21.0056C1.9822 20.7737 1.99289 20.5312 2.06799 20.3051L2.696 18.422L5.574 21.3ZM4.13499 14.105L9.891 19.861L19.245 10.507L13.489 4.75098L4.13499 14.105Z" fill="currentColor" />
+                        </svg>
+                    </span>
+                    @Global.Edit
+                </button>
+            </div>
+
+            <div class="col-md-8 mb-3">
+                <input type="text"
+                       id="YouTubeChannelLinkInput"
+                       name="YouTubeChannelLink"
+                       asp-for="YouTubeChannelLink"
+                       class="form-control form-control-solid"
+                       placeholder="@Global.AcademyYouTubeChannelLink" />
+            </div>
+
+            <div id="currentYouTubeChannelLink">
+                @if (!string.IsNullOrWhiteSpace(Model.YouTubeChannelLink))
+                {
+                    <a href="@Model.YouTubeChannelLink" target="_blank">
+                        @Model.YouTubeChannelLink
+                    </a>
+                }
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/js/PlatformInfo.js"></script>
+    <script src="~/assets/plugins/custom/tinymce/tinymce.bundle.js"></script>
+}
+
+@section onReadyScript {
+                        platformInfo.init();
+}

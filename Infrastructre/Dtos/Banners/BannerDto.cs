@@ -1,0 +1,20 @@
+﻿
+using Infrastructre.Dtos.GeneralMvcDto;
+
+namespace Infrastructre.Dtos.Banners
+{
+    public class BannerDto : SearchDto
+    {
+        public int Id { get; set; }
+
+        public string Title { get; set; }
+
+        public string? Description { get; set; }
+
+        public string BannerImage { get; set; }
+
+        public string? OptionalLink { get; set; }
+
+        public bool? IsActive { get; set; }
+    }
+}

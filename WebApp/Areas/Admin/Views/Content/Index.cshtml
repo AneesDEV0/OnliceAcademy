@@ -1,0 +1,157 @@
+﻿@using Data.Constants
+@using Data.Enums
+@using Infrastructre.MvcResources
+@using WebApp.ViewModel.Content
+@model IndexConstantVM
+@{
+    ViewData["Title"] = Global.Contents;
+
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title fw-bolder fs-2">
+            <span class="card-icon">
+                <span class="svg-icon svg-icon-1 text-dark">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path opacity="0.3" fill-rule="evenodd" clip-rule="evenodd" d="M2 4.63158C2 3.1782 3.1782 2 4.63158 2H13.47C14.0155 2 14.278 2.66919 13.8778 3.04006L12.4556 4.35821C11.9009 4.87228 11.1726 5.15789 10.4163 5.15789H7.1579C6.05333 5.15789 5.15789 6.05333 5.15789 7.1579V16.8421C5.15789 17.9467 6.05333 18.8421 7.1579 18.8421H16.8421C17.9467 18.8421 18.8421 17.9467 18.8421 16.8421V13.7518C18.8421 12.927 19.1817 12.1387 19.7809 11.572L20.9878 10.4308C21.3703 10.0691 22 10.3403 22 10.8668V19.3684C22 20.8218 20.8218 22 19.3684 22H4.63158C3.1782 22 2 20.8218 2 19.3684V4.63158Z" fill="currentColor" />
+                        <path d="M10.9256 11.1882C10.5351 10.7977 10.5351 10.1645 10.9256 9.77397L18.0669 2.6327C18.8479 1.85165 20.1143 1.85165 20.8953 2.6327L21.3665 3.10391C22.1476 3.88496 22.1476 5.15129 21.3665 5.93234L14.2252 13.0736C13.8347 13.4641 13.2016 13.4641 12.811 13.0736L10.9256 11.1882Z" fill="currentColor" />
+                        <path d="M8.82343 12.0064L8.08852 14.3348C7.8655 15.0414 8.46151 15.7366 9.19388 15.6242L11.8974 15.2092C12.4642 15.1222 12.6916 14.4278 12.2861 14.0223L9.98595 11.7221C9.61452 11.3507 8.98154 11.5055 8.82343 12.0064Z" fill="currentColor" />
+                    </svg>
+                </span>
+            </span>
+            @Global.Contents
+        </div>
+    </div>
+
+    <form id="SearchForm" onsubmit="return(false);">
+        <!--begin::Wrapper Search -->
+        <div class="card-header border-0 pt-5">
+            <!--begin::Search-->
+            <div class="card-title">
+                <!--begin::Search Input-->
+                @await Html.PartialAsync("_SearchInputPartial")
+                <!--end::Search Input-->
+            </div>
+
+            <!--begin::Card toolbar-->
+            <div class="card-toolbar flex-row-fluid justify-content-end gap-2">
+                <!--begin::Filter-->
+
+                <div class="w-175px">
+                    <!--begin::Select2-->
+                    <select name="ModuleId"
+                            class="form-select form-select-solid fs-5"
+                            data-dropdown-css-class="fs-5"
+                            data-control="select2"
+                            data-allow-clear="true"
+                            data-placeholder="@Global.Select @Global.Module">
+                        <option></option>
+                        @foreach (var module in Model.Modules)
+                        {
+                            <option value="@module.Id" data-course-id="@module.CourseId">@module.ModuleTitle</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="w-225px">
+                    <!--begin::Select2-->
+                    <select name="CourseId"
+                            class="form-select form-select-solid fs-5"
+                            data-dropdown-css-class="fs-5"
+                            data-control="select2"
+                            data-allow-clear="true"
+                            data-placeholder="@Global.Select @Global.Course">
+                        <option></option>
+                        @foreach (var course in Model.Courses)
+                        {
+                            <option value="@course.Id">@course.Name - @course.CategoryName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="w-175px">
+                    <!--begin::Select2-->
+                    <select name="ContentType"
+                            asp-items="Html.GetEnumSelectList<ContentType>()"
+                            class="form-select form-select-solid fs-5" 
+                            data-dropdown-css-class="fs-5" 
+                            data-control="select2" 
+                            data-hide-search="true"
+                            data-placeholder="@Global.Select @Global.ContentType"
+                            data-allow-clear="true">
+                        <option></option>
+                    </select>
+                </div>
+
+                <div class="w-175px">
+                    <!--begin::Select2-->
+                    <select name="IsFree"
+                            class="form-select form-select-solid fs-5"
+                            data-dropdown-css-class="fs-5"
+                            data-control="select2"
+                            data-hide-search="true"
+                            data-allow-clear="true"
+                            data-placeholder="@Global.Select @Global.DisplayLevel">
+                        <option></option>
+                        <option value="true">@Global.Free</option>
+                        <option value="false">@Global.SubscriptionRequired</option>
+                    </select>
+                </div>
+                <!--end::Filter-->
+                <!-- Button submit Search-->
+                <button type="submit" class="btnSearch btn btn-sm btn-icon btn-success fs-5 ms-1">
+                    <span class="svg-icon svg-icon-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="currentColor"></rect>
+                            <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="currentColor"></path>
+                        </svg>
+                    </span>
+                </button>
+                <!-- Button Create -->
+                @if (userPermissions.Contains(PermissionNames.Contents.Create))
+                {
+                    <button type="button" class="openModal btnAdd-hk btn btn-sm btn-icon btn-primary fs-5">
+                        <i class="bi bi-plus fs-1"></i>
+                    </button>
+                }
+            </div>
+            <!--end::Card toolbar-->
+        </div>
+        <!--end::Wrapper Search-->
+    </form>
+
+    <div class="card-body pt-2">
+        <div class="table-responsive">
+            <!--begin::DataTable-->
+            <table id="Contents" class="table table-hover table-striped table-row-bordered table-rounded border gy-5 gs-5 dataTable">
+                <thead>
+                    <tr class="fw-bolder fs-4 text-gray-800 border-bottom border-gray-200">
+                        <th>#</th>
+                        <th>@Global.ContentTitle</th>
+                        <th>@Global.ContentType</th>
+                        <th>@Global.Module</th>
+                        <th>@Global.Course</th>
+                        <th>@Global.Link</th>
+                        <th>@Global.DisplayLevel</th>
+                        <th>@Global.Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-5">
+                </tbody>
+            </table>
+            <!--end::DataTable-->
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/js/ContentsShared.js"></script>
+    <script src="~/js/Contents.js"></script>
+}
+
+@section onReadyScript {
+        contents.init();
+}

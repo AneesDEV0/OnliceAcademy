@@ -1,0 +1,10 @@
+﻿@using Infrastructre.Services.PermissionService
+
+@inject IPermissionService permissionService
+
+@{
+    Layout = "_Layout";
+
+    var userPermissions = await permissionService.GetPermissionsByUserAsync(User);
+    ViewData["UserPermissions"] = userPermissions.ToHashSet();
+}

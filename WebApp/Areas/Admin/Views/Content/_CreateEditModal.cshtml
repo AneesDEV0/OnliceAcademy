@@ -1,0 +1,289 @@
+﻿@model WebApp.ViewModel.Content.CreateEditContentVM
+@using Infrastructre.MvcResources
+@using Data.Enums
+@using Infrastructre.Services.PermissionService
+
+@inject IPermissionService permissionService
+
+@{
+    var isNew = Model.Content == null || Model.Content.Id == 0;
+    var selectStatus = isNew ? "selected" : "";
+
+    var userPermissions = await permissionService.GetPermissionsByUserAsync(User);
+    ViewData["UserPermissions"] = userPermissions.ToHashSet();
+}
+
+<div class="modal-header">
+    <div class="modal-title fw-bolder fs-3">
+        <span class="card-icon text-dark me-2">
+            <span class="svg-icon svg-icon-1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path opacity="0.3" fill-rule="evenodd" clip-rule="evenodd" d="M2 4.63158C2 3.1782 3.1782 2 4.63158 2H13.47C14.0155 2 14.278 2.66919 13.8778 3.04006L12.4556 4.35821C11.9009 4.87228 11.1726 5.15789 10.4163 5.15789H7.1579C6.05333 5.15789 5.15789 6.05333 5.15789 7.1579V16.8421C5.15789 17.9467 6.05333 18.8421 7.1579 18.8421H16.8421C17.9467 18.8421 18.8421 17.9467 18.8421 16.8421V13.7518C18.8421 12.927 19.1817 12.1387 19.7809 11.572L20.9878 10.4308C21.3703 10.0691 22 10.3403 22 10.8668V19.3684C22 20.8218 20.8218 22 19.3684 22H4.63158C3.1782 22 2 20.8218 2 19.3684V4.63158Z" fill="currentColor" />
+                    <path d="M10.9256 11.1882C10.5351 10.7977 10.5351 10.1645 10.9256 9.77397L18.0669 2.6327C18.8479 1.85165 20.1143 1.85165 20.8953 2.6327L21.3665 3.10391C22.1476 3.88496 22.1476 5.15129 21.3665 5.93234L14.2252 13.0736C13.8347 13.4641 13.2016 13.4641 12.811 13.0736L10.9256 11.1882Z" fill="currentColor" />
+                    <path d="M8.82343 12.0064L8.08852 14.3348C7.8655 15.0414 8.46151 15.7366 9.19388 15.6242L11.8974 15.2092C12.4642 15.1222 12.6916 14.4278 12.2861 14.0223L9.98595 11.7221C9.61452 11.3507 8.98154 11.5055 8.82343 12.0064Z" fill="currentColor" />
+                </svg>
+            </span>
+        </span>
+        @if (isNew)
+        {
+            @Global.AddNewContent
+        }
+        else
+        {
+            @Global.EditContent
+        }
+    </div>
+    <!--begin::Close-->
+    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+        <span class="svg-icon svg-icon-2x">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="currentColor"></rect>
+                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="currentColor"></rect>
+            </svg>
+        </span>
+    </div>
+    <!--end::Close-->
+</div>
+<div class="modal-body block_ui">
+    <form id="form" method="post" enctype="multipart/form-data">
+        <!--begin::Validation Alert-->
+        @await Html.PartialAsync("_ValidationAlert")
+        <!--end::Validation Alert-->
+        @if (!isNew && !Model.IsCourseContext)
+        {
+            <input type="hidden" asp-for="Content.Id" name="Id" />
+            <input type="hidden" id="selectedCategoryIdHidden" value="@Model.SelectedCategoryId" />
+            <input type="hidden" id="selectedCourseIdHidden" value="@Model.SelectedCourseId" />
+            <input type="hidden" id="selectedModuleIdHidden" value="@Model.SelectedModuleId" />
+        }
+        <div class="row">
+            <div class="col-md-6">
+                @if (!Model.IsCourseContext)
+                {
+                            <div class="row form-group mb-5">
+                                <div class="col-md-4 text-center">
+                                    <label class="form-label required fw-bolder mt-2 fs-4">@Global.Category</label>
+                                </div>
+                                <div class="col-md-8">
+                                    <select id="selectedCategoryId" class="form-select form-select-solid" data-control="select2" data-dropdown-css-class="fs-4">
+                                        <option value="" selected="@selectStatus" disabled>@Global.Category</option>
+                                @foreach (var item in Model.Categories)
+                                {
+                                                    <option value="@item.Id">@item.Name</option>
+                                }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row form-group mb-5">
+                                <div class="col-md-4 text-center">
+                                    <label class="form-label required fw-bolder mt-2 fs-4">@Global.Course</label>
+                                </div>
+                                <div class="col-md-8" id="localizedCourseLabel" data-course-label="@Global.Course">
+                                    <select id="CourseId" name="CourseId" asp-for="Content.CourseId" class="form-select form-select-solid" data-control="select2" data-dropdown-css-class="fs-4">
+                                        <option value="" selected="@selectStatus" disabled>@Global.Course</option>
+                                    </select>
+                                </div>
+                            </div>
+                }
+                else
+                {
+                            <input type="hidden" name="CourseId" value="@Model.Content.CourseId" />
+                            <input type="hidden" asp-for="Content.Id" name="Id" />
+                }
+
+                <div class="row form-group mb-5">
+                    <div class="col-md-4 text-center">
+                        <label class="form-label required fw-bolder mt-2 fs-4">@Global.Module</label>
+                    </div>
+                    <div class="col-md-8" id="localizedModuleLabel" data-module-label="@Global.Module">
+                        <select id="ModuleId" name="ModuleId" asp-for="Content.ModuleId"
+                                class="form-select form-select-solid fs-5"
+                                data-dropdown-css-class="fs-4"
+                                data-control="select2"
+                                data-hide-search="true">
+                            <option value="" selected="@selectStatus" disabled>@Global.Module</option>
+                            @if (Model.IsCourseContext && Model.Modules != null)
+                            {
+                                foreach (var module in Model.Modules)
+                                {
+                                                    <option value="@module.Id">@module.ModuleTitle</option>
+                                }
+                            }
+                        </select>
+
+                    </div>
+                </div>
+
+                <div class="row form-group mb-5">
+                    <div class="col-md-4 text-center">
+                        <label class="form-label required fw-bolder mt-2 fs-4">@Global.ContentTitle</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input name="Title" asp-for="Content.Title" type="text" placeholder="@Global.Title" class="form-control form-control-solid fs-5" />
+                    </div>
+                </div>
+
+                <div class="row form-group mb-5 align-items-center">
+                    <div class="col-md-4 text-center">
+                        <label class="control-label fw-bolder required fs-4">
+                            @Global.IsFreeContent
+                        </label>
+                    </div>
+                    <div class="col-md-8 text-center">
+                        <div class="form-check form-check-custom form-check-solid form-check-sm d-flex align-items-center justify-content-center">
+                            <input id="IsFree" name="IsFree" asp-for="Content.IsFree" class="form-check-input me-2" type="checkbox" />
+                            <label class="form-check-label fs-4" for="IsFree">
+                                @Global.ChooseIsFreeContentOrSubscriptionRequired
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+                <div class="row form-group mb-5">
+                    <div class="col-md-4 text-center">
+                        <label class="form-label required fw-bolder mt-2 fs-4">@Global.ContentType</label>
+                    </div>
+                    <div class="col-md-8">
+                        <select id="ContentType" name="ContentType" asp-for="Content.ContentType" asp-items="Html.GetEnumSelectList<ContentType>()" class="form-select form-select-solid fs-5" data-dropdown-css-class="fs-5" data-control="select2" data-hide-search="true">
+                            <option value="" selected="@selectStatus" disabled>@Global.ContentType</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row form-group mb-5" id="urlField" style="display:none;">
+                    <div class="col-md-4 text-center">
+                        <label for="ContentUrl" class="form-label fw-bolder mt-2 fs-4">@Global.Link</label>
+                    </div>
+                    <div class="col-md-8">
+
+                        <input id="ContentUrl" name="ContentUrl" asp-for="Content.ContentUrl" placeholder="@Global.Link" class="form-control form-control-solid fs-5" />
+
+                        <div id="linkVideoPreview" class="mt-3 mb-3" style="display: none;">
+                            <iframe id="youtubeIframe"
+                                    width="100%"
+                                    src=""
+                                    frameborder="0"
+                                    allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-group mb-5" id="videoSection" style="display:none;">
+                     <!-- OAuth Status Component in full-width row -->
+                    <div class="col-12 d-flex justify-content-center mb-4">
+                        @await Component.InvokeAsync("OAuthRefreshTokenStatus")
+                    </div>
+
+                    <div class="col-md-4 text-center">
+                        <label class="form-label fw-bolder mt-2 fs-4">@Global.SelectVideo</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input @(Model.IsYouTubeUploadServiceOk ? "" : "disabled") type="file" id="videoFile" name="videoFile" accept="video/*" class="form-control" />
+                        <!-- Preview -->
+                        <div id="videoPreviewContainer" class="mt-3" style="display:none;">
+                            <video id="videoPreview" width="100%" controls></video>
+                        </div>
+
+                        <!-- Spinner -->
+                        <div id="videoLoading" class="mt-3 text-center" style="display:none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">@Global.Uploading</span>
+                            </div>
+                            <div class="text-muted mt-1">@Global.Uploading</div>
+                        </div>
+
+                        <div id="videoLinkNote" class="bg-light-primary rounded border-primary border border-dashed p-3 mt-3" style="background-color: #f0faff; display: none;">
+                            <p class="fs-6">
+                                @Global.VideoLinkNote
+                            </p>
+                        </div>
+
+                        <!-- Submit -->
+                        <button disabled type="button" id="uploadButton" class="btn btn-primary mt-3">@Global.UploadVideo</button>
+
+                        <!-- Result -->
+                        <div id="uploadResult" class="mt-2 mb-2 text-success fw-bolder"></div>
+                    </div>
+
+                    <div class="col-md-4 text-center">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="bg-light-primary rounded border-primary border border-dashed p-6 mb-3" style="background-color: #f0faff;">
+                            <h5 class="fw-bold text-primary mb-2">
+                                @Global.VideoNote_Header
+                            </h5>
+                            <p class="fs-6 mb-1">
+                                @Html.Raw(Global.VideoNote_LargeFileParagraph)
+                            </p>
+                            <p class="fs-6 mb-0">
+                                @Html.Raw(Global.VideoNote_SmallFileParagraph)
+                            </p>
+                        </div>
+
+                        <a class="btn btn-secondary" href="https://studio.youtube.com/channel/UCGlGlyD_zVdmg4nUCBK34qg/videos/upload" target="_blank">
+                            @Global.UploadViaYouTubeStudio
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="row form-group mb-5" id="examFields" style="display:none;">
+                    <div class="col-md-4 text-center">
+                        <label class="form-label fw-bolder mt-2 fs-4">@Global.ExamFile</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input type="file" name="FileSelect" id="FileSelect" accept=".pdf" class="form-control" />
+                        <input type="hidden" asp-for="Content.FilePath" name="FilePath" id="FilePath" accept=".pdf" class="form-control" />
+
+                        <div id="examPdfPreview" class="mt-3 d-flex align-items-center gap-3">
+                            <img src="/assets/media/svg/files/pdf.svg" alt="PDF Preview" class="img-fluid" style="max-height: 60px;" />
+
+                            @if (Model.Content != null && !string.IsNullOrWhiteSpace(Model.Content.FilePath))
+                            {
+                                var course = Model.Content.Course?.Name ?? "مادة";
+                                var title = Model.Content.Title ?? "امتحان";
+                                var finalFileName = $"امتحان-{course}-{title}.pdf".Replace(" ", "-");
+
+                                        <a href="@Url.Content(Model.Content.FilePath)"
+                                           target="_blank"
+                                           download="@finalFileName"
+                                           class="fw-bolder fs-5 text-decoration-underline"
+                                           id="examPdfFileLink">
+                                    @title
+                                        </a>
+                            }
+                            else
+                            {
+                                        <a href="#" id="examPdfFileLink" style="display:none;"></a>
+                            }
+
+                            <span id="examPdfFileName" class="fw-bolder fs-5" style="display:none;"></span>
+                        </div>
+
+                        <!-- Spinner -->
+                        <div id="fileUploadingSpinner" class="mt-3 text-center" style="display:none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">@Global.Uploading</span>
+                            </div>
+                            <div class="text-muted mt-1">@Global.Uploading</div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-light fw-bolder fs-4" data-bs-dismiss="modal">@Global.Close</button>
+            <button type="submit" class="btn btn-primary btnSubmit fw-bolder fs-4">@Global.Save</button>
+        </div>
+    </form>
+</div>

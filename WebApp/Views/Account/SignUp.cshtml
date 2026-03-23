@@ -1,0 +1,388 @@
+﻿@{
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+    Layout = null;
+}
+
+@using Infrastructre.MvcResources
+@using System.Globalization
+@using Data.Enums
+@model WebApp.ViewModel.Account.SignUpViewModel
+
+
+
+<!DOCTYPE html>
+
+<html lang="@(isRtl ? "ar" : "en")" direction="@(isRtl ? "rtl" : "ltr")" dir="@(isRtl ? "rtl" : "ltr")" style="direction: @(isRtl ? "rtl" : "ltr")">
+<!--begin::Head-->
+<head>
+    <base href="../../../">
+    <title>@Global.SignUp | OneLine Academy</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="Best OneLine Academy eLearning paltform" />
+    <meta name="keywords" content="OneLine Academy, lessons, Gaza, SignIn" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="@ViewData["Title"]" />
+    <meta property="og:site_name" content="OneLine Academy" />
+    <link rel="shortcut icon" href="FaviconLogo.png" />
+    <!--begin::Fonts-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+    <!--end::Fonts-->
+    <!--begin::Global Stylesheets Bundle(used by all pages)-->
+    @if (isRtl)
+    {
+        <link href="assets/plugins/global/plugins.bundle.rtl.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/style.bundle.rtl.css" rel="stylesheet" type="text/css" />
+    }
+    else
+    {
+        <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+    }
+    <!--end::Global Stylesheets Bundle-->
+    <link href="assets/css/custom.css" rel="stylesheet" type="text/css" />
+
+</head>
+<!--end::Head-->
+
+
+
+<!--begin::Body-->
+<body id="kt_body" class="app-blank bgi-size-cover bgi-attachment-fixed bgi-position-center">
+    <style>
+        /* إذا الصفحة RTL */
+        html[dir="rtl"] input[type="email"] {
+            text-align: right;
+        }
+
+        /* إذا الصفحة LTR */
+        html[dir="ltr"] input[type="email"] {
+            text-align: left;
+        }
+
+    </style>
+    <!--begin::Root-->
+    <div class="d-flex flex-column flex-root" id="kt_app_root">
+        <!--begin::Page bg image-->
+        <style>
+            body {
+                background-image: url('/assets/media/auth/bg10.jpeg');
+            }
+        </style>
+        <!--end::Page bg image-->
+        <!--begin::Authentication - Sign-in -->
+        <div class="d-flex flex-column flex-lg-row flex-column-fluid">
+            <!--begin::Aside-->
+            <div class="d-flex flex-lg-row-fluid">
+                <!--begin::Content-->
+                <div class="d-flex flex-column flex-center pb-0 pb-lg-10 p-10 w-100">
+                    <!--begin::Image-->
+                    <img class="theme-light-show mx-auto mw-100 w-150px w-lg-350px mb-10 mb-lg-20" src="~/assets/media/illustrations/sigma-1/agency.png" alt="" />
+                    <!--end::Image-->
+                    <!--begin::Title-->
+                    <h1 class="text-gray-800 fs-3qx fw-bold text-center mb-7">
+                        @Global.Your_Academy__Your_Smart_Learning_Hub
+                    </h1>
+                    <!--end::Title-->
+                    <!--begin::Text-->
+                    <!--begin::Text-->
+                    <div class="text-gray-500 fs-6 text-center">
+                        @Html.Raw(Global.WelcomeText)
+                    </div>
+                    <!--end::Text-->
+                    <!--end::Text-->
+                </div>
+                <!--end::Content-->
+            </div>
+            <!--begin::Aside-->
+            <!--begin::Body-->
+            <div class="d-flex flex-column-fluid flex-lg-row-auto justify-content-center justify-content-lg-end p-12">
+                <!--begin::Wrapper-->
+                <div class="bg-body d-flex flex-column flex-center rounded-4 w-md-600px p-10">
+                    <!--begin::Content-->
+                    <div class="d-flex flex-center flex-column align-items-stretch h-lg-100 w-md-400px">
+                        <!--begin::Wrapper-->
+                        <div class="d-flex flex-center flex-column flex-column-fluid pb-15 pb-lg-20">
+                            <span class="mb-5">
+                                <img alt="Logo" src="Logo.png" class="h-70px">
+                            </span>
+
+                            <!--begin::Form-->
+                            <form asp-action="SignUp" method="post" class="form w-100" id="SignUpForm">
+                                @Html.AntiForgeryToken()
+
+                                <!--begin::Heading-->
+                                <div class="text-center mb-11">
+                                    <!--begin::Title-->
+                                    <h1 class="text-dark fw-bolder mb-3">
+                                        @Global.SignUp
+                                    </h1>
+                                    <!--end::Title-->
+                                    <!--begin::Subtitle-->
+                                    <div class="text-gray-500 fw-semibold fs-6">
+                                        @Global.your_dashboard
+                                    </div>
+                                    <!--end::Subtitle--->
+                                </div>
+                                <!--end::Heading-->
+                                <!--begin::_ValidationAlert-->
+                                @await Html.PartialAsync("_ValidationAlert")
+                                <!--end::_ValidationAlert--->
+                                <!--begin::Account Type-->
+                                <div class="fv-row mb-8">
+                                    <label class="form-label fw-bolder text-dark fs-6">@Global.UserType</label>
+                                    <div class="row row-cols-1 row-cols-md-2 g-5" data-kt-buttons="true" data-kt-buttons-target="[data-kt-button='true']">
+                                        @* <!--begin::Col-->
+                                        <div class="col">
+                                            <!--begin::Option-->
+                                            <label class="btn btn-outline btn-outline-dashed btn-active-light-primary active d-flex text-start p-6" data-kt-button="true">
+                                                <!--begin::Radio-->
+                                                <span class="form-check form-check-custom form-check-solid form-check-sm align-items-start mt-1">
+                                                    <input class="form-check-input" type="radio" asp-for="AccountType" value="Student" checked="checked" />
+                                                </span>
+                                                <!--end::Radio-->
+                                                <!--begin::Info-->
+                                                <span class="ms-5">
+                                                    <span class="fs-4 fw-bold text-gray-800 d-block">@Global.Student</span>
+                                                    <span class="fs-7 fw-semibold text-gray-600">@Global.IWantToLearn</span>
+                                                </span>
+                                                <!--end::Info-->
+                                            </label>
+                                            <!--end::Option-->
+                                        </div>
+                                        <!--end::Col-->
+                                        <!--begin::Col-->
+                                        <div class="col">
+                                            <!--begin::Option-->
+                                            <label class="btn btn-outline btn-outline-dashed btn-active-light-primary d-flex text-start p-6" data-kt-button="true">
+                                                <!--begin::Radio-->
+                                                <span class="form-check form-check-custom form-check-solid form-check-sm align-items-start mt-1">
+                                                    <input class="form-check-input" type="radio" asp-for="AccountType" value="Teacher" />
+                                                </span>
+                                                <!--end::Radio-->
+                                                <!--begin::Info-->
+                                                <span class="ms-5">
+                                                    <span class="fs-4 fw-bold text-gray-800 d-block">@Global.Teacher</span>
+                                                    <span class="fs-7 fw-semibold text-gray-600">@Global.IWantToTeach</span>
+                                                </span>
+                                                <!--end::Info-->
+                                            </label>
+                                            <!--end::Option-->
+                                        </div>
+                                        <!--end::Col--> *@
+                                        	<!--begin::Col-->
+												<div class="col-lg-6">
+													<!--begin::Option-->
+                                                   <input type="radio" class="btn-check" asp-for="AccountType" value="Student" id="kt_create_account_form_account_type_corporate2" checked />
+													<label class="btn btn-outline btn-outline-dashed btn-outline-default p-7 d-flex align-items-center" for="kt_create_account_form_account_type_corporate2">
+														<!--begin::Svg Icon | path: icons/duotune/finance/fin006.svg-->
+														@* <span class="svg-icon svg-icon-3x me-5">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-mortarboard-fill" viewBox="0 0 16 16">
+                                                                <path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z" />
+                                                                <path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466z" />
+                                                            </svg>
+														</span> *@
+                                                <!--begin::Svg Icon | path: assets/media/icons/duotune/communication/com005.svg-->
+                                                <span class="svg-icon svg-icon-muted svg-icon-2hx">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                        <path d="M20 14H18V10H20C20.6 10 21 10.4 21 11V13C21 13.6 20.6 14 20 14ZM21 19V17C21 16.4 20.6 16 20 16H18V20H20C20.6 20 21 19.6 21 19ZM21 7V5C21 4.4 20.6 4 20 4H18V8H20C20.6 8 21 7.6 21 7Z" fill="currentColor" />
+                                                        <path opacity="0.3" d="M17 22H3C2.4 22 2 21.6 2 21V3C2 2.4 2.4 2 3 2H17C17.6 2 18 2.4 18 3V21C18 21.6 17.6 22 17 22ZM10 7C8.9 7 8 7.9 8 9C8 10.1 8.9 11 10 11C11.1 11 12 10.1 12 9C12 7.9 11.1 7 10 7ZM13.3 16C14 16 14.5 15.3 14.3 14.7C13.7 13.2 12 12 10.1 12C8.10001 12 6.49999 13.1 5.89999 14.7C5.59999 15.3 6.19999 16 7.39999 16H13.3Z" fill="currentColor" />
+                                                    </svg>
+                                                </span>
+                                                <!--end::Svg Icon-->
+														<!--end::Svg Icon-->
+														<!--begin::Info-->
+														<span class="d-block fw-bold text-start">
+															<span class="text-dark fw-bolder d-block fs-4 mb-2">@Global.Student</span>
+                                                    <span class="text-muted fw-bold fs-6">@Global.IWantToLearn</span>
+														</span>
+														<!--end::Info-->
+													</label>
+													<!--end::Option-->
+												</div>
+												<!--end::Col-->
+                                        <!--begin::Col-->
+                                        <div class="col-lg-6">
+                                            <!--begin::Option-->
+                                            <input type="radio" class="btn-check" asp-for="AccountType" value="Teacher" id="kt_create_account_form_account_type_corporate" />
+                                            <label class="btn btn-outline btn-outline-dashed btn-outline-default p-7 d-flex align-items-center" for="kt_create_account_form_account_type_corporate">
+                                                <!--begin::Svg Icon | path: icons/duotune/finance/fin006.svg-->
+                                                @* <span class="svg-icon svg-icon-3x me-5"> *@
+                                                    <!--begin::Svg Icon | path: assets/media/icons/duotune/finance/fin006.svg-->
+                                                    <span class="svg-icon svg-icon-muted svg-icon-2hx">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                            <path opacity="0.3" d="M20 15H4C2.9 15 2 14.1 2 13V7C2 6.4 2.4 6 3 6H21C21.6 6 22 6.4 22 7V13C22 14.1 21.1 15 20 15ZM13 12H11C10.5 12 10 12.4 10 13V16C10 16.5 10.4 17 11 17H13C13.6 17 14 16.6 14 16V13C14 12.4 13.6 12 13 12Z" fill="currentColor" />
+                                                            <path d="M14 6V5H10V6H8V5C8 3.9 8.9 3 10 3H14C15.1 3 16 3.9 16 5V6H14ZM20 15H14V16C14 16.6 13.5 17 13 17H11C10.5 17 10 16.6 10 16V15H4C3.6 15 3.3 14.9 3 14.7V18C3 19.1 3.9 20 5 20H19C20.1 20 21 19.1 21 18V14.7C20.7 14.9 20.4 15 20 15Z" fill="currentColor" />
+                                                        </svg>
+                                                    </span>
+                                                    <!--end::Svg Icon-->
+                                                @* </span> *@
+                                                <!--end::Svg Icon-->
+                                                <!--begin::Info-->
+                                                <span class="d-block fw-bold text-start">
+                                                    <span class="text-dark fw-bolder d-block fs-4 mb-2">@Global.Teacher</span>
+                                                    <span class="text-muted fw-bold fs-6">@Global.IWantToTeach</span>
+                                                </span>
+                                                <!--end::Info-->
+                                            </label>
+                                            <!--end::Option-->
+                                        </div>
+                                        <!--end::Col-->
+                                    </div>
+                                </div>
+                                <!--end::Account Type-->
+
+                                <!--begin::Input group-->
+                                <div class="fv-row mb-8">
+                                    <label class="form-label fw-bolder text-dark fs-6">@Global.Name</label>
+                                    <input type="text" placeholder="@Global.Name" asp-for="FullName" autocomplete="off" class="form-control bg-transparent" />
+                                    <span asp-validation-for="FullName" class="text-danger"></span>
+                                </div>
+                                <!--end::Input group-->
+
+                                <!--begin::Input group-->
+                                <div class="fv-row mb-8">
+                                    <label class="form-label fw-bolder text-dark fs-6">@Global.Gender</label>
+                                    <select asp-for="Gender" class="form-select fs-5" data-dropdown-css-class="fs-5"
+                                            data-control="select2"
+                                            data-allow-clear="true"
+                                            data-placeholder="@Global.Select @Global.Gender"
+                                            data-hide-search="true">
+                                        >
+                                        <option value="" selected disabled>@Global.Select</option>
+                                        <option value="@((int)Gender.Male)">@Global.Male</option>
+                                        <option value="@((int)Gender.Female)">@Global.Female</option>
+                                    </select>
+                                    <span asp-validation-for="Gender" class="text-danger"></span>
+                                </div>
+                                <!--end::Input group-->
+
+                                <!--begin::Input group-->
+                                <div class="fv-row mb-8">
+                                    <label class="form-label fw-bolder text-dark fs-6">@Global.Email</label>
+                                    <input type="email" placeholder="@Global.Email" asp-for="Email" autocomplete="off" class="form-control bg-transparent" />
+                                </div>
+                                <!--end::Input group-->
+
+                                <!--begin::Input group-->
+                                <div class="fv-row mb-8" data-kt-password-meter="true">
+                                    <div class="mb-1">
+                                        <div class="position-relative mb-3">
+                                            <label class="form-label fw-bolder text-dark fs-6">@Global.Password</label>
+                                            <input class="form-control bg-transparent" type="password" placeholder="@Global.Password" asp-for="Password" autocomplete="off" />
+                                            @* <span class="btn btn-sm btn-icon position-absolute top-50 end-0 translate-middle-y me-2" data-kt-password-meter-control="visibility">
+                                                <i class="bi bi-eye-slash fs-2"></i>
+                                                <i class="bi bi-eye fs-2 d-none"></i>
+                                            </span> *@
+                                        </div>
+                                        <div class="d-flex align-items-center mb-3" data-kt-password-meter-control="highlight">
+                                            <div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+                                            <div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+                                            <div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+                                            <div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"></div>
+                                        </div>
+                                    </div>
+                                    <div class="text-muted">@Global.PasswordHint</div>
+                                    <span asp-validation-for="Password" class="text-danger"></span>
+                                </div>
+                                <!--end::Input group-->
+
+                                <!--begin::Input group-->
+                                <div class="fv-row mb-8">
+                                    <label class="form-label fw-bolder text-dark fs-6">@Global.ConfirmPassword</label>
+                                    <input type="password" placeholder="@Global.ConfirmPassword" asp-for="ConfirmPassword" autocomplete="off" class="form-control bg-transparent" />
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                </div>
+                                <!--end::Input group-->
+
+                                <!--begin::Submit button-->
+                                <div class="d-grid mb-10">
+                                    <button id="loginSubmitBtn" type="submit" class="btn btn-primary disabled" disabled>
+                                        <span class="fs-5 fw-bolder">
+                                            <span class="spinner-border spinner-border-sm align-middle me-2 d-none login-spinner" role="status" aria-hidden="true"></span>
+                                            <span class="login-button-text">@Global.SignUp</span>
+                                        </span>
+                                    </button>
+                                </div>
+                                <!--end::Submit button-->
+
+                                <!--begin::Sign up-->
+                                <div class="text-gray-500 text-center fw-semibold fs-6">
+                                    @Global.AlreadyHaveAccount
+                                    <a href="@Url.Action("Login", "Account")" class="link-primary fw-bold">
+                                        @Global.SignIn
+                                    </a>
+                                </div>
+                                <!--end::Sign up-->
+                                <!--end::Sign up-->
+                            </form>
+                            <!--end::Form-->
+
+                        </div>
+                        <!--end::Wrapper-->
+                    </div>
+
+                    <!--end::Content-->
+                    <!--begin::Footer-->
+                    <div class="d-flex flex-center flex-column-auto p-10">
+                        <div class="text-gray-500 text-center fw-semibold fs-6">
+                            <a href="#" class="text-gray-600 text-hover-primary fw-bolder">
+                                OneLine Academy
+                            </a>
+
+                            <span class="text-muted fw-bold me-1">
+                                <script>
+                                    document.write("© " + new Date().getFullYear());
+                                </script>
+                            </span>
+                        </div>
+                    </div>
+                    <!--end::Footer-->
+                </div>
+
+                <!--end::Wrapper-->
+
+            </div>
+            <!--end::Body-->
+
+        </div>
+        <!--end::Authentication - Sign-in-->
+    </div>
+    <!--end::Root-->
+    <!-- Toast Container -->
+    <div id="connection-toast-container"
+         class="toast-container position-fixed top-0 p-3"
+         style="inset-inline-start: 0;">
+    </div>
+
+    <!--begin::Javascript-->
+    <script>var hostUrl = "assets/";</script>
+
+    <!--begin::Global Javascript Bundle(mandatory for all pages)-->
+    <script src="assets/plugins/global/plugins.bundle.js"></script>
+    <script src="assets/js/scripts.bundle.js"></script>
+    <script src="assets/js/toastroptions.js"></script>
+    <!--end::Global Javascript Bundle-->
+    @if (isRtl)
+    {
+        <script src="js/General/Messages_ar.js"></script>
+    }
+    else
+    {
+        <script src="js/General/Messages_en.js"></script>
+    }
+    <script src="js/SginUp.js"></script>
+    <script src="js/General/connectiontoaster.js"></script>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>
+            toastr.error(Messages.AlertMessage, '@TempData["ErrorMessage"]');
+        </script>
+    }
+
+    <!--end::Javascript-->
+</body>
+<!--end::Body-->
+</html>

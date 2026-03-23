@@ -1,0 +1,446 @@
+﻿@model WebApp.ViewModel.Course.CreateEditCourseVM;
+@using System.Globalization
+@using Data.Constants
+@using Data.Enums
+@using Infrastructre.MvcResources
+@using System.Globalization
+
+@{
+    var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+    var isNew = Model.Course == null || Model.Course.Id == 0;
+    var title = isNew ? Global.AddNewCourse : Global.EditCourse;
+    var selectStatus = isNew ? "selected" : "";
+
+    ViewData["Title"] = title;
+    if (!isNew)
+    {
+        title += (" : " + Model.Course.Name);
+    }
+
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+}
+
+@functions {
+    public string GetMonthSuffix(int number, string lang)
+    {
+        if (lang == "ar")
+        {
+            if (number == 1) return "شهر";
+            if (number == 2) return "شهران";
+            if (number >= 3 && number <= 10) return "أشهر";
+            return "شهراً";
+        }
+        else // "en"
+        {
+            return number == 1 ? "month" : "months";
+        }
+    }
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title fw-bolder fs-2">
+            <span class="card-icon text-dark">
+                <span class="svg-icon svg-icon-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M16.0077 19.2901L12.9293 17.5311C12.3487 17.1993 11.6407 17.1796 11.0426 17.4787L6.89443 19.5528C5.56462 20.2177 4 19.2507 4 17.7639V5C4 3.89543 4.89543 3 6 3H17C18.1046 3 19 3.89543 19 5V17.5536C19 19.0893 17.341 20.052 16.0077 19.2901Z" fill="currentColor" />
+                    </svg>
+                </span>
+            </span>
+            <span class="span-title">
+                @title
+            </span>
+        </div>
+        <div class="card-toolbar d-flex gap-2">
+            <button type="button" onclick="history.back()" class="btn btn-sm btn-light fw-bolder fs-5">
+                @Global.Back
+            </button>
+
+            @if (!isNew && userPermissions.Contains(PermissionNames.Courses.Create))
+            {
+                <!-- Button Create -->
+                <a asp-controller="Course" asp-action="Create" class="btn btn-sm btn-icon btn-primary fs-5">
+                    <i class="bi bi-plus fs-1"></i>
+                </a>
+            }
+        </div>
+    </div>
+    <div class="card-body">
+        <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x mb-5 fs-4 fw-bolder">
+            <li class="nav-item">
+                <a class="nav-link text-gray-600 text-active-primary active" data-bs-toggle="tab" href="#BasicDataTab">@Global.BasicData</a>
+            </li>
+            
+            <li class="nav-item">
+                @if (isNew)
+                {
+                    <a class="nav-link text-gray-600 disabled" tabindex="-1" aria-disabled="true">@Global.Modules</a>
+                }
+                else
+                {
+                    <a class="nav-link text-gray-600 text-active-primary" data-bs-toggle="tab" href="#ModulesTab">@Global.Modules</a>
+                }
+            </li>
+
+            <li class="nav-item">
+                @if (isNew)
+                {
+                    <a class="nav-link text-gray-600 disabled" tabindex="-1" aria-disabled="true">@Global.Contents</a>
+                }
+                else
+                {
+                    <a class="nav-link text-gray-600 text-active-primary" data-bs-toggle="tab" href="#ContentsTab">@Global.Contents</a>
+                }
+            </li>
+           
+        </ul>
+
+        <div class="tab-content">
+            <div id="BasicDataTab" class="tab-pane fade show active" role="tabpanel">
+                <div class="block_ui">
+                    <form id="createEditForm" method="post" enctype="multipart/form-data">
+                        <!--begin::Validation Alert-->
+                        @await Html.PartialAsync("_ValidationAlert")
+                        <!--end::Validation Alert-->
+                        @if (!isNew)
+                        {
+                            <input id="courseId" type="hidden" asp-for="Course.Id" name="Id" />
+                        }
+
+                        <div class="row">
+                            <!-- First Column -->
+                            <div class="col-md-6">
+                                <div class="row form-group mb-5">
+                                    <label class="col-md-4 text-center control-label fw-bolder mt-2 fs-4 required">@Global.CourseName</label>
+                                    <div class="col-md-8">
+                                        <input name="Name" asp-for="Course.Name" type="text" placeholder="@Global.CourseName" class="form-control form-control-solid" />
+                                    </div>
+                                </div>
+
+                                <div class="row form-group mb-5">
+                                    <label class="col-md-4 text-center control-label fw-bolder mt-2 fs-4">@Global.Description</label>
+                                    <div class="col-md-8">
+                                        <textarea name="Description" asp-for="Course.Description" placeholder="@Global.Description" rows="1" class="form-control form-control-solid"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row form-group mb-5">
+                                    <label class="col-md-4 text-center control-label fw-bolder mt-2 fs-4 required">@Global.Price</label>
+                                    <div class="col-md-8">
+                                        <input name="Price"
+                                               asp-for="Course.Price"
+                                               type="number"
+                                               placeholder="@Global.Price"
+                                               class="form-control form-control-solid"
+                                               value="@(Model.Course.Id == 0 && Model.Course.Price == 0
+                                                                                                                                                                                                           ? ""
+                                                                                                                                                                                                           : Model.Course.Price?.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" />
+                                    </div>
+                                </div>
+
+                                <!-- Course Image Upload -->
+                                <div class="row form-group mb-5">
+                                    <div class="col-md-4 text-center">
+                                        <label class="control-label fw-bolder mt-2 fs-4 @(isNew ? "required" : "")">@Global.CoursePhoto</label>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input id="CoursePhotoInput" type="file" class="form-control" />
+                                        <input type="hidden" asp-for="Course.CoursePhotoPath" name="CoursePhotoPath" id="CoursePhotoPath" />
+                                    </div>
+                                </div>
+
+                                <!-- Course Image Preview -->
+                                <div class="row form-group mb-5">
+                                    <div class="col-md-4 text-center"></div>
+                                    <div class="col-md-8 text-center">
+                                        @if (!isNew && !string.IsNullOrEmpty(Model.Course.CoursePhotoPath))
+                                        {
+                                            <img id="imgCoursePreview" src="@Model.Course.CoursePhotoPath" alt="Course Photo" class="img-fluid" style="max-height: 100px;" />
+                                        }
+                                        else
+                                        {
+                                            <img id="imgCoursePreview" src="/assets/media/svg/files/blank-image.svg" alt="Image" class="img-fluid" style="max-height: 100px;" />
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Last Column -->
+                            <div class="col-md-6">
+
+                                <div class="row form-group mb-5">
+                                    <label class="col-md-4 text-center control-label fw-bolder mt-2 fs-4 required">@Global.Category</label>
+                                    <div class="col-md-8">
+                                        <select name="CategoryId" asp-for="Course.CategoryId" class="form-select form-select-solid" data-control="select2" data-dropdown-css-class="fs-4">
+                                            <option value="" disabled selected>@Global.Select @Global.Category</option>
+                                            @foreach (var item in Model.Categories)
+                                            {
+                                                <option value="@item.Id">@item.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row form-group mb-5">
+                                    <label class="col-md-4 text-center control-label fw-bolder mt-2 fs-4 required">@Global.DurationInMonths</label>
+                                    <div class="col-md-8">
+                                        <select name="DurationInMonths" asp-for="Course.DurationInMonths" class="form-select form-select-solid" data-control="select2" data-dropdown-css-class="fs-4">
+                                            @for (int i = 1; i <= 24; i++)
+                                            {
+                                                var isSelected = Model?.Course?.DurationInMonths == i || (Model?.Course?.DurationInMonths == 0 && i == 12);
+                                                var suffix = GetMonthSuffix(i, culture);
+                                                <option value="@i" selected="@(isSelected ? "selected" : null)">@i @suffix</option>
+                                            }
+                                        </select>
+
+                                        
+                                    </div>
+                                </div>
+
+                                <div class="row form-group mb-5">
+                                    <label class="col-md-4 text-center control-label fw-bolder mt-2 fs-4">@Global.WhatsAppLink</label>
+                                    <div class="col-md-8">
+                                        <input name="WhatsAppLink" asp-for="Course.WhatsAppLink" type="text" placeholder="@Global.WhatsAppLink" class="form-control form-control-solid" />
+                                    </div>
+                                </div>
+
+                                <div class="row form-group mb-5">
+                                    <label class="col-md-4 text-center control-label fw-bolder mt-2 fs-4 required">@Global.TeacherName</label>
+                                    <div class="col-md-8">
+                                        <input name="TeacherName" asp-for="Course.TeacherName" type="text" placeholder="@Global.TeacherName" class="form-control form-control-solid" />
+                                    </div>
+                                </div>
+
+                                <!-- Teacher Image Upload -->
+                                <div class="row form-group mb-5">
+                                    <div class="col-md-4 text-center">
+                                        <label class="control-label fw-bolder mt-2 fs-4">@Global.TeacherPhoto</label>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input id="TeacherPhotoInput" type="file" class="form-control" />
+                                        <input type="hidden" asp-for="Course.TeacherPhotoPath" name="TeacherPhotoPath" id="TeacherPhotoPath" />
+                                    </div>
+                                </div>
+
+                                <!-- Teacher Image Preview -->
+                                <div class="row form-group mb-5">
+                                    <div class="col-md-4 text-center"></div>
+                                    <div class="col-md-8 text-center">
+                                        @if (!isNew && !string.IsNullOrEmpty(Model.Course.TeacherPhotoPath))
+                                        {
+                                            <img id="imgTeacherPreview" src="@Model.Course.TeacherPhotoPath" alt="Teacher Photo" class="img-fluid" style="max-height: 100px;" />
+                                        }
+                                        else
+                                        {
+                                            <img id="imgTeacherPreview" src="/assets/media/svg/files/blank-image.svg" alt="Image" class="img-fluid" style="max-height: 100px;" />
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group text-end mt-5">
+                            <button type="submit" class="btn btn-sm btn-primary btnSubmit fw-bolder fs-5 wait-for-load" disabled>
+                                <span class="svg-icon svg-icon-6 me-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-floppy2" viewBox="0 0 16 16">
+                                        <path d="M1.5 0h11.586a1.5 1.5 0 0 1 1.06.44l1.415 1.414A1.5 1.5 0 0 1 16 2.914V14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13A1.5 1.5 0 0 1 1.5 0M1 1.5v13a.5.5 0 0 0 .5.5H2v-4.5A1.5 1.5 0 0 1 3.5 9h9a1.5 1.5 0 0 1 1.5 1.5V15h.5a.5.5 0 0 0 .5-.5V2.914a.5.5 0 0 0-.146-.353l-1.415-1.415A.5.5 0 0 0 13.086 1H13v3.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V1H1.5a.5.5 0 0 0-.5.5m9.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z"></path>
+                                    </svg>
+                                </span>
+                                @Global.Save
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+            
+            @if (!isNew)
+            {
+                <div id="ModulesTab" class="tab-pane fade" role="tabpanel">
+                    <form id="ModulesSearchForm" onsubmit="return(false);">
+                        <!--begin::Wrapper Search -->
+                        <div class="card-header border-0 p-0">
+                            <!--begin::Search-->
+                            <div class="card-title">
+                                <!--begin::Search Input-->
+                                @await Html.PartialAsync("_SearchInputPartial")
+                                <!--end::Search Input-->
+                            </div>
+
+                            <!--begin::Card toolbar-->
+                            <div class="card-toolbar flex-row-fluid justify-content-end gap-2">
+                                <!--begin::Filter-->
+                                <div class="w-150px">
+                                    <!--begin::Select2-->
+                                    <select name="IsActive"
+                                            class="form-select form-select-solid fs-5"
+                                            data-dropdown-css-class="fs-5"
+                                            data-control="select2"
+                                            data-hide-search="true"
+                                            data-allow-clear="true"
+                                            data-placeholder="@Global.Select @Global.Status">
+                                        <option></option>
+                                        <option value="true">@Global.Active</option>
+                                        <option value="false">@Global.InActive</option>
+                                    </select>
+                                </div>
+                                <!--end::Filter-->
+                                <!-- Button submit Search-->
+                                <button type="submit" class="btnSearchModule btn btn-sm btn-icon btn-success fs-5 ms-1">
+                                    <span class="svg-icon svg-icon-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="currentColor"></rect>
+                                            <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="currentColor"></path>
+                                        </svg>
+                                    </span>
+                                </button>
+                                @if (userPermissions.Contains(PermissionNames.Courses.Create))
+                                {
+                                    <button type="button" class="openModuleModal btn-sm btn btn-icon btn-primary fs-5">
+                                        <i class="bi bi-plus fs-1"></i>
+                                    </button>
+                                }
+                            </div>
+                            <!--end::Card toolbar-->
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table id="Modules" class="table table-hover table-striped table-rounded border table-row-bordered gy-5 gs-5 dataTable">
+                            <thead>
+                                <tr class="fw-bolder fs-4 text-gray-800 border-bottom border-gray-200">
+                                    <th>#</th>
+                                    <th>@Global.ModuleTitle</th>
+                                    <th>@Global.ModuleOrder</th>
+                                    <th>@Global.Status</th>
+                                    <th>@Global.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="fs-5">
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div id="ContentsTab" class="tab-pane fade" role="tabpanel">
+                    <form id="ContentsSearchForm" onsubmit="return(false);">
+                        <div class="card-header border-0 p-0">
+                            <!--begin::Search-->
+                            <div class="card-title">
+                                <!--begin::Search Input-->
+                                @await Html.PartialAsync("_SearchInputPartial")
+                                <!--end::Search Input-->
+                            </div>
+                            
+                            <input type="hidden" name="CourseId" value="@Model.Course.Id" />
+
+                            <!--begin::Card toolbar-->
+                            <div class="card-toolbar flex-row-fluid justify-content-end gap-2">
+                                <!--begin::Filter-->
+
+                                <div class="w-175px">
+                                    <!--begin::Select2-->
+                                    <select name="ModuleId"
+                                            class="form-select form-select-solid fs-5"
+                                            data-dropdown-css-class="fs-5"
+                                            data-control="select2"
+                                            data-allow-clear="true"
+                                            data-placeholder="@Global.Select @Global.Module">
+                                        <option></option>
+                                        @foreach (var module in Model.Modules)
+                                        {
+                                            <option value="@module.Id">@module.ModuleTitle</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="w-200px">
+                                    <!--begin::Select2-->
+                                    <select name="ContentType"
+                                            asp-items="Html.GetEnumSelectList<ContentType>()"
+                                            class="form-select form-select-solid fs-5" 
+                                            data-dropdown-css-class="fs-5" 
+                                            data-control="select2" 
+                                            data-hide-search="true"
+                                            data-placeholder="@Global.Select @Global.ContentType"
+                                            data-allow-clear="true">
+                                        <option></option>
+                                    </select>
+                                </div>
+
+                                <div class="w-200px">
+                                    <!--begin::Select2-->
+                                    <select name="IsFree"
+                                            class="form-select form-select-solid fs-5"
+                                            data-dropdown-css-class="fs-5"
+                                            data-control="select2"
+                                            data-hide-search="true"
+                                            data-allow-clear="true"
+                                            data-placeholder="@Global.Select @Global.DisplayLevel">
+                                        <option></option>
+                                        <option value="true">@Global.Free</option>
+                                        <option value="false">@Global.SubscriptionRequired</option>
+                                    </select>
+                                </div>
+                                <!--end::Filter-->
+                                <!-- Button submit Search-->
+                                <button type="submit" class="btnSearch btn btn-sm btn-icon btn-success fs-5 ms-1">
+                                    <span class="svg-icon svg-icon-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="currentColor"></rect>
+                                            <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="currentColor"></path>
+                                        </svg>
+                                    </span>
+                                </button>
+                                <!-- Button Create -->
+                                @if (userPermissions.Contains(PermissionNames.Contents.Create))
+                                {
+                                    <button type="button" class="openModal btnAdd-hk btn btn-sm btn-icon btn-primary fs-5">
+                                        <i class="bi bi-plus fs-1"></i>
+                                    </button>
+                                }
+                            </div>
+                            <!--end::Card toolbar-->
+                        </div>
+                        <!--end::Wrapper Search-->
+                    </form>
+                    <div class="table-responsive">
+                        <table id="Contents" class="table table-hover table-striped table-rounded border table-row-bordered gy-5 gs-5 dataTable">
+                            <thead>
+                                <tr class="fw-bolder fs-4 text-gray-800 border-bottom border-gray-200">
+                                    <th>#</th>
+                                    <th>@Global.ContentTitle</th>
+                                    <th>@Global.ContentType</th>
+                                    <th>@Global.Module</th>
+                                    <th>@Global.Link</th>
+                                    <th>@Global.DisplayLevel</th>
+                                    <th>@Global.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="fs-5">
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    </div>
+    
+</div>
+
+@section scripts
+{
+    <script src="~/js/Courses.js"></script>
+    <script src="~/js/Modules.js"></script>
+    <script src="~/js/ContentsShared.js"></script>
+    <script src="~/js/ContentsCourse.js"></script>
+}
+
+@section onReadyScript {
+            courses.init();
+            modules.init();
+            contentsCourse.init();
+}

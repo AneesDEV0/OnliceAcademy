@@ -1,0 +1,66 @@
+
+@using System.Globalization
+@{
+    ViewData["Title"] = "Email Confirmed";
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+    Layout = null;
+}
+<!DOCTYPE html>
+
+<html lang="@(isRtl ? "ar" : "en")" direction="@(isRtl ? "rtl" : "ltr")" dir="@(isRtl ? "rtl" : "ltr")" style="direction: @(isRtl ? "rtl" : "ltr")">
+<!--begin::Head-->
+<head>
+    <base href="../../../">
+    <title>Email Confirmed | OneLine Academy</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="Best OneLine Academy eLearning paltform" />
+    <meta name="keywords" content="OneLine Academy, lessons, Gaza, SignIn" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="@ViewData["Title"]" />
+    <meta property="og:site_name" content="OneLine Academy" />
+    <link rel="shortcut icon" href="FaviconLogo.png" />
+    <!--begin::Fonts-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+    <!--end::Fonts-->
+    <!--begin::Global Stylesheets Bundle(used by all pages)-->
+    @if (isRtl)
+    {
+        <link href="assets/plugins/global/plugins.bundle.rtl.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/style.bundle.rtl.css" rel="stylesheet" type="text/css" />
+    }
+    else
+    {
+        <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+    }
+    <!--end::Global Stylesheets Bundle-->
+    <link href="assets/css/custom.css" rel="stylesheet" type="text/css" />
+
+</head>
+<!--end::Head-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h2 class="card-title text-success">Email Confirmed!</h2>
+                    <p class="card-text">Thank you for confirming your email address.</p>
+                    <p class="card-text">You can now log in to your account.</p>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--begin::Javascript-->
+<script>var hostUrl = "assets/";</script>
+
+<!--begin::Global Javascript Bundle(mandatory for all pages)-->
+<script src="assets/plugins/global/plugins.bundle.js"></script>
+<script src="assets/js/scripts.bundle.js"></script>
+<script src="assets/js/toastroptions.js"></script>
+<!--end::Global Javascript Bundle-->
+<!--end::Javascript-->

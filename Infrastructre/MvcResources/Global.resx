@@ -1,0 +1,1372 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Academy" xml:space="preserve">
+    <value>أكادمية</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="MyProfile" xml:space="preserve">
+    <value>ملفي الشخصي</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>تغير كلمة المرور</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>تسجيل خروج</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="UserManagement" xml:space="preserve">
+    <value>إدارة المستخدمين</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمين</value>
+  </data>
+  <data name="UsersPermissions" xml:space="preserve">
+    <value>صلاحيات المستخدمين</value>
+  </data>
+  <data name="UsersTypes" xml:space="preserve">
+    <value>أنواع المستخدمين</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>تسجيل دخول</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Your Dashboard, Your Management, Your Academy" xml:space="preserve">
+    <value>لوحة تحكمك، إدارتك، أكاديميتك</value>
+  </data>
+  <data name="Your Academy, Your Smart Learning Hub" xml:space="preserve">
+    <value>أكاديميتك، وجهتك نحو التعلّم الذكي</value>
+  </data>
+  <data name="WelcomeText" xml:space="preserve">
+    <value>مرحبًا بك في &lt;span class="text-primary"&gt;أكاديمية اقرأ&lt;/span&gt;، مركزك لإدارة &lt;br /&gt;
+المواد الدراسية، المحاضرات، الاختبارات واشتراكات الطلاب.&lt;br /&gt;
+صُممت لتقديم تعليم &lt;span class="text-primary"&gt;ذكي&lt;/span&gt; وفعّال.</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>يرجى إدخال بريد إلكتروني صالح</value>
+  </data>
+  <data name="InvalidLogin" xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحة</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>صورة</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>الجنس</value>
+  </data>
+  <data name="UserType" xml:space="preserve">
+    <value>نوع المستخدم</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>ادوات</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="InActive" xml:space="preserve">
+    <value>غير فعال</value>
+  </data>
+  <data name="UserRole" xml:space="preserve">
+    <value>دور المستخدم</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>أنثى</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="AddNewUser" xml:space="preserve">
+    <value>إضافة مستخدم جديد</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>ذكر</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>المعرف</value>
+  </data>
+  <data name="ComparePassword" xml:space="preserve">
+    <value>كلمات المرور غير متطابقة</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>حدث خطأ أثناء تنفيذ العملية، يرجى المحاولة لاحقًا</value>
+  </data>
+  <data name="UsernameAlreadyTaken" xml:space="preserve">
+    <value>اسم المستخدم مستخدم مسبقا</value>
+  </data>
+  <data name="OperationSuccess" xml:space="preserve">
+    <value>تمت العملية بنجاح</value>
+  </data>
+  <data name="EditUser" xml:space="preserve">
+    <value>تعديل مستخدم</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>المستخدم غير موجود</value>
+  </data>
+  <data name="CannotDeleteYourself" xml:space="preserve">
+    <value>لا يمكنك حذف حسابك الحالي</value>
+  </data>
+  <data name="CannotDeleteLastUser" xml:space="preserve">
+    <value>لا يمكن حذف آخر مستخدم في النظام</value>
+  </data>
+  <data name="StringLengthValidation" xml:space="preserve">
+    <value>يجب أن يكون طول {0} بين {2} و {1} حرفًا</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>التصنيفات</value>
+  </data>
+  <data name="CategoryOrder" xml:space="preserve">
+    <value>ترتيب التصنيف</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>غير موجود</value>
+  </data>
+  <data name="AddNewCategory" xml:space="preserve">
+    <value>إضافة تصنيف جديد</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>تعديل التصنيف</value>
+  </data>
+  <data name="OrderAlreadyUsed" xml:space="preserve">
+    <value>الترتيب الذي أدخلته مستخدم مسبقًا، الرجاء اختيار ترتيب آخر</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>الترتيب</value>
+  </data>
+  <data name="OrderMustBeGreaterThanZero" xml:space="preserve">
+    <value>يجب أن يكون الترتيب رقمًا أكبر من صفر</value>
+  </data>
+  <data name="OrderPlaceholder" xml:space="preserve">
+    <value>اختياري: رقم الترتيب (1، 2، 3...)</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="BannerImage" xml:space="preserve">
+    <value>صورة الإعلان</value>
+  </data>
+  <data name="Banners" xml:space="preserve">
+    <value>الإعلانات</value>
+  </data>
+  <data name="RoleAlreadyExists" xml:space="preserve">
+    <value>الدور موجود بالفعل</value>
+  </data>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>الدور غير موجود</value>
+  </data>
+  <data name="UserRoles" xml:space="preserve">
+    <value>أدوار المستخدمين</value>
+  </data>
+  <data name="AddNewRole" xml:space="preserve">
+    <value>إضافة دور جديد</value>
+  </data>
+  <data name="EditRole" xml:space="preserve">
+    <value>تعديل الدور</value>
+  </data>
+  <data name="CannotDeleteRoleAssignedToUsers" xml:space="preserve">
+    <value>لا يمكن حذف الدور لأنه مرتبط بمستخدمين. يرجى إزالة الدور من جميع المستخدمين أولًا</value>
+  </data>
+  <data name="Link" xml:space="preserve">
+    <value>الرابط</value>
+  </data>
+  <data name="AddNewBanner" xml:space="preserve">
+    <value>إضافة إعلان جديد</value>
+  </data>
+  <data name="EditBanner" xml:space="preserve">
+    <value>تعديل الإعلان</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Courses" xml:space="preserve">
+    <value>الدورات التدريبية</value>
+  </data>
+  <data name="TeacherName" xml:space="preserve">
+    <value>اسم المدرس</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="WhatsAppLink" xml:space="preserve">
+    <value>رابط واتساب</value>
+  </data>
+  <data name="AddNewCourse" xml:space="preserve">
+    <value>إضافة دورة تدريبية جديدة</value>
+  </data>
+  <data name="CourseName" xml:space="preserve">
+    <value>اسم الدورة</value>
+  </data>
+  <data name="CoursePhoto" xml:space="preserve">
+    <value>صورة الدورة</value>
+  </data>
+  <data name="TeacherPhoto" xml:space="preserve">
+    <value>صورة المدرس</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Modules" xml:space="preserve">
+    <value>الوحدات التدريبية</value>
+  </data>
+  <data name="EditCourse" xml:space="preserve">
+    <value>تعديل الدورة تدريبية</value>
+  </data>
+  <data name="Alert" xml:space="preserve">
+    <value>تنبيه</value>
+  </data>
+  <data name="ModuleTitle" xml:space="preserve">
+    <value>عنوان الوحدة التدريبية</value>
+  </data>
+  <data name="DisplayOrder" xml:space="preserve">
+    <value>ترتيب العرض</value>
+  </data>
+  <data name="ModuleOrder" xml:space="preserve">
+    <value>ترتيب الوحدة التدريبية</value>
+  </data>
+  <data name="Course" xml:space="preserve">
+    <value>الدورة تدريبية</value>
+  </data>
+  <data name="AddNewModule" xml:space="preserve">
+    <value>إضافة وحدة تدريبية جديدة</value>
+  </data>
+  <data name="EditModule" xml:space="preserve">
+    <value>تعديل الوحدة التدريبية</value>
+  </data>
+  <data name="CourseNotSelected" xml:space="preserve">
+    <value>لم يتم تحديد الدورة تدريبية</value>
+  </data>
+  <data name="PlatformInfo" xml:space="preserve">
+    <value>معلومات حول المنصة</value>
+  </data>
+  <data name="ErrorOccured" xml:space="preserve">
+    <value>حدث خطأ ما</value>
+  </data>
+  <data name="EmptyInput" xml:space="preserve">
+    <value>الحقل المدخل فارغ</value>
+  </data>
+  <data name="AboutUs" xml:space="preserve">
+    <value>حول الأكاديمية</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>معلومات التواصل معنا</value>
+  </data>
+  <data name="Content" xml:space="preserve">
+    <value>المحتوى</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>الطلاب</value>
+  </data>
+  <data name="PhoneNumberStatus" xml:space="preserve">
+    <value>حالة رقم الهاتف</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>مؤكد</value>
+  </data>
+  <data name="NotConfirmed" xml:space="preserve">
+    <value>غير مؤكد</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>رقم الهاتف</value>
+  </data>
+  <data name="SchoolName" xml:space="preserve">
+    <value>اسم المدرسة</value>
+  </data>
+  <data name="AcademyInformation" xml:space="preserve">
+    <value>معلومات الأكاديمية</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>تفاصيل</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>إلغاء التفعيل</value>
+  </data>
+  <data name="ConfirmPhoneNumber" xml:space="preserve">
+    <value>تأكيد رقم الهاتف</value>
+  </data>
+  <data name="Unconfirm" xml:space="preserve">
+    <value>إلغاء التأكيد</value>
+  </data>
+  <data name="CannotModifyRole" xml:space="preserve">
+    <value>لا يمكن تعديل هذا الدور</value>
+  </data>
+  <data name="CannotDeleteRole" xml:space="preserve">
+    <value>لا يمكن حذف هذا الدور</value>
+  </data>
+  <data name="StudentInfo" xml:space="preserve">
+    <value>بيانات الطالب</value>
+  </data>
+  <data name="StudentSubscriptions" xml:space="preserve">
+    <value>اشتراكات الطالب</value>
+  </data>
+  <data name="StudentDetails" xml:space="preserve">
+    <value>تفاصيل الطالب</value>
+  </data>
+  <data name="UnconfirmPhoneNumber" xml:space="preserve">
+    <value>إلغاء تأكيد رقم الهاتف</value>
+  </data>
+  <data name="DeleteStudentAccount" xml:space="preserve">
+    <value>حذف حساب  الطالب</value>
+  </data>
+  <data name="DeleteStudentAccount_AlertBody2" xml:space="preserve">
+    <value>تأكد من اتخاذ هذا الإجراء فقط إذا كنت متأكدًا تمامًا من ذلك. </value>
+  </data>
+  <data name="DeleteStudentAccount_AlertBody1" xml:space="preserve">
+    <value>عند الضغط على زر الحذف، سيتم إزالة حساب الطالب وجميع بياناته بشكل دائم. </value>
+  </data>
+  <data name="DeleteStudentAccount_AlertTitle" xml:space="preserve">
+    <value>تنبيه: سيتم حذف حساب الطالب نهائيًا </value>
+  </data>
+  <data name="DateTime" xml:space="preserve">
+    <value>التاريخ و الوقت</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="LoginSessions" xml:space="preserve">
+    <value>جلسات تسجيل الدخول</value>
+  </data>
+  <data name="LastLogin" xml:space="preserve">
+    <value>آخر تسجيل دخول</value>
+  </data>
+  <data name="RegistrationDate" xml:space="preserve">
+    <value>تاريخ التسجيل</value>
+  </data>
+  <data name="StudentLocation" xml:space="preserve">
+    <value>موقع الطالب</value>
+  </data>
+  <data name="LastLoginLocation" xml:space="preserve">
+    <value>آخر موقع دخول</value>
+  </data>
+  <data name="StudentNotFound" xml:space="preserve">
+    <value>الطالب غير موجود</value>
+  </data>
+  <data name="CourseNotFound" xml:space="preserve">
+    <value>الدورة تدريبية غير موجودة</value>
+  </data>
+  <data name="ProcessingMessage" xml:space="preserve">
+    <value>جاري التنفيذ...</value>
+  </data>
+  <data name="Subscriptions" xml:space="preserve">
+    <value>الاشتراكات</value>
+  </data>
+  <data name="StudentName" xml:space="preserve">
+    <value>اسم الطالب</value>
+  </data>
+  <data name="ActivateDate" xml:space="preserve">
+    <value>تاريخ التفعيل</value>
+  </data>
+  <data name="ExpiryDate" xml:space="preserve">
+    <value>تاريخ الانتهاء</value>
+  </data>
+  <data name="PendingPayment" xml:space="preserve">
+    <value>بانتظار الدفع</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>منتهي</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>ملغي</value>
+  </data>
+  <data name="PaymentFailed" xml:space="preserve">
+    <value>فشل في الدفع</value>
+  </data>
+  <data name="SubscriptionDetails" xml:space="preserve">
+    <value>تفاصيل الاشتراك</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>الطالب</value>
+  </data>
+  <data name="PaymentMethod" xml:space="preserve">
+    <value>طريقة الدفع</value>
+  </data>
+  <data name="PaymentStatus" xml:space="preserve">
+    <value>حالة الدفع</value>
+  </data>
+  <data name="IqraAcademy" xml:space="preserve">
+    <value>أكاديمية اقرأ</value>
+  </data>
+  <data name="SendNotificationsToStudents" xml:space="preserve">
+    <value>إرسال إشعارات للطلاب</value>
+  </data>
+  <data name="NotificationBody" xml:space="preserve">
+    <value>نص الإشعار</value>
+  </data>
+  <data name="NotificationImageLink" xml:space="preserve">
+    <value>رابط صورة الإشعار</value>
+  </data>
+  <data name="NotificationType" xml:space="preserve">
+    <value>نوع الإشعار</value>
+  </data>
+  <data name="SendToAllStudents" xml:space="preserve">
+    <value>إرسال إلى جميع الطلاب</value>
+  </data>
+  <data name="SendToSpecificCourseSubscribers" xml:space="preserve">
+    <value>إرسال إلى المشتركين في دورة معينة</value>
+  </data>
+  <data name="ClearInput" xml:space="preserve">
+    <value>مسح الإدخال</value>
+  </data>
+  <data name="SendNotification" xml:space="preserve">
+    <value>إرسال الإشعار</value>
+  </data>
+  <data name="SelectTheTarget" xml:space="preserve">
+    <value>اختيار الفئة المستهدفة</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>اختياري</value>
+  </data>
+  <data name="InvalidUrl" xml:space="preserve">
+    <value>رابط غير صالح</value>
+  </data>
+  <data name="CourseIsRequiredForSendTo" xml:space="preserve">
+    <value>يجب اختيار الدورة تدريبية</value>
+  </data>
+  <data name="NotificationSentSuccessfully" xml:space="preserve">
+    <value>تم إرسال الإشعار بنجاح</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>اختيار</value>
+  </data>
+  <data name="ActivatedSuccessfully" xml:space="preserve">
+    <value>تم التفعيل بنجاح</value>
+  </data>
+  <data name="DeactivatedSuccessfully" xml:space="preserve">
+    <value>تم الغاء التفعيل بنجاح</value>
+  </data>
+  <data name="AddNewContent" xml:space="preserve">
+    <value>إضافة محتوى جديد</value>
+  </data>
+  <data name="EditContent" xml:space="preserve">
+    <value>تعديل المحتوى</value>
+  </data>
+  <data name="Module" xml:space="preserve">
+    <value>الوحدة التدريبية</value>
+  </data>
+  <data name="ExamFile" xml:space="preserve">
+    <value>ملف الاختبار</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>المحتويات</value>
+  </data>
+  <data name="ContentType" xml:space="preserve">
+    <value>نوع المحتوى</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+  <data name="BankName" xml:space="preserve">
+    <value>اسم البنك</value>
+  </data>
+  <data name="AccountNumber" xml:space="preserve">
+    <value>رقم الحساب</value>
+  </data>
+  <data name="AccountHolderName" xml:space="preserve">
+    <value>اسم صاحب الحساب</value>
+  </data>
+  <data name="AccountPhoneNumber" xml:space="preserve">
+    <value>رقم الجوال المرتبط بالحساب</value>
+  </data>
+  <data name="IBAN" xml:space="preserve">
+    <value>الآيبان (IBAN)</value>
+  </data>
+  <data name="UpdateBankAccountInfo" xml:space="preserve">
+    <value>تعديل معلومات حساب البنك</value>
+  </data>
+  <data name="BankAccountInfo" xml:space="preserve">
+    <value>معلومات حساب البنك</value>
+  </data>
+  <data name="VideoServiceIntegrationIssue" xml:space="preserve">
+    <value>تتطلب خدمة رفع الفيديوهات إعادة إدخال ترخيص الحساب.</value>
+  </data>
+  <data name="Reauthorize" xml:space="preserve">
+    <value>إعادة الترخيص</value>
+  </data>
+  <data name="Uploading" xml:space="preserve">
+    <value>جاري الرفع...</value>
+  </data>
+  <data name="UploadVideo" xml:space="preserve">
+    <value>رفع الفيديو</value>
+  </data>
+  <data name="ErrorUploadingVideo" xml:space="preserve">
+    <value>حدث خطأ أثناء رفع الفيديو</value>
+  </data>
+  <data name="VideoUploadedSuccessfully" xml:space="preserve">
+    <value>تم رفع الفيديو بنجاح</value>
+  </data>
+  <data name="NoVideoFileUploaded" xml:space="preserve">
+    <value>لم يتم تحميل أي ملف فيديو!</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>جاري التحميل</value>
+  </data>
+  <data name="SelectRole" xml:space="preserve">
+    <value>اختيار الدور</value>
+  </data>
+  <data name="SubscriptionNotFound" xml:space="preserve">
+    <value>الاشتراك غير موجود</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="PaymentDate" xml:space="preserve">
+    <value>تاريخ الدفع</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>الدفعات</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="BankTransfer" xml:space="preserve">
+    <value>تحويل بنكي</value>
+  </data>
+  <data name="BankCards" xml:space="preserve">
+    <value>بطاقات بنكية</value>
+  </data>
+  <data name="PaymentPending" xml:space="preserve">
+    <value>معلق</value>
+  </data>
+  <data name="AwaitingConfirmation" xml:space="preserve">
+    <value>بانتظار تأكيد الدفعة</value>
+  </data>
+  <data name="PaymentPaid" xml:space="preserve">
+    <value>تم الدفع</value>
+  </data>
+  <data name="PaymentRejected" xml:space="preserve">
+    <value>تم رفض الدفعة</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="ViewTransferProof" xml:space="preserve">
+    <value>عرض إثبات التحويل</value>
+  </data>
+  <data name="TransferProofImage" xml:space="preserve">
+    <value>صورة إثبات التحويل</value>
+  </data>
+  <data name="PaymentDetails" xml:space="preserve">
+    <value>تفاصيل الدفع</value>
+  </data>
+  <data name="SubscriptionPrice" xml:space="preserve">
+    <value>سعر الاشتراك</value>
+  </data>
+  <data name="NoResultsFound" xml:space="preserve">
+    <value>لم يتم العثور على نتائج</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>جار المعالجة</value>
+  </data>
+  <data name="TransactionDate" xml:space="preserve">
+    <value>تاريخ حركة الدفع</value>
+  </data>
+  <data name="TransferProof" xml:space="preserve">
+    <value>اثبات التحويل</value>
+  </data>
+  <data name="PaymentNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الدفعة</value>
+  </data>
+  <data name="PaymentCannotConfirmUnlessAwaitingReviewOrRejected" xml:space="preserve">
+    <value>لا يمكن تأكيد دفعة ليست قيد المراجعة او مرفوضة</value>
+  </data>
+  <data name="PaymentConfirmedSuccessfully" xml:space="preserve">
+    <value>تم تأكيد الدفع بنجاح</value>
+  </data>
+  <data name="PaymentRejectedSuccessfully" xml:space="preserve">
+    <value>تم رفض الدفع بنجاح</value>
+  </data>
+  <data name="ActivateSubscription" xml:space="preserve">
+    <value>تفعيل الاشتراك</value>
+  </data>
+  <data name="CancelSubscription" xml:space="preserve">
+    <value>الغاء الاشتراك</value>
+  </data>
+  <data name="SubscriptionActivateInvalidStatus" xml:space="preserve">
+    <value>لا يمكن تفعيل هذا الاشتراك في حالته الحالية </value>
+  </data>
+  <data name="SubscriptionActivateSuccess" xml:space="preserve">
+    <value>تم تفعيل الاشتراك بنجاح</value>
+  </data>
+  <data name="SubscriptionCancelSuccess" xml:space="preserve">
+    <value>تم إلغاء الاشتراك بنجاح </value>
+  </data>
+  <data name="SubscriptionCancelInvalidStatus" xml:space="preserve">
+    <value>لا يمكن إلغاء هذا الاشتراك في حالته الحالية</value>
+  </data>
+  <data name="SearchSubscriptionsPlaceholder" xml:space="preserve">
+    <value>ابحث باسم الطالب أو رقمه أو الدورة</value>
+  </data>
+  <data name="SubscriptionsDetails" xml:space="preserve">
+    <value>تفاصيل الاشتراكات</value>
+  </data>
+  <data name="CourseDetails" xml:space="preserve">
+    <value>تفاصيل الدورة تدريبية</value>
+  </data>
+  <data name="VisitLink" xml:space="preserve">
+    <value>زيارة الرابط</value>
+  </data>
+  <data name="SearchCourseSubscriptionsPlaceholder" xml:space="preserve">
+    <value>ابحث باسم الطالب أو رقم الهاتف</value>
+  </data>
+  <data name="SearchStudentSubscriptionsPlaceholder" xml:space="preserve">
+    <value>ابحث باسم الدورة تدريبية او التصنيف  </value>
+  </data>
+  <data name="BasicData" xml:space="preserve">
+    <value>البيانات الاساسية</value>
+  </data>
+  <data name="RequestFailedCheckConnection" xml:space="preserve">
+    <value>يرجى الانتظار حتى يتم تحميل الصفحة بالكامل أو التأكد من جودة الاتصال بالإنترنت.</value>
+  </data>
+  <data name="AddSubscription" xml:space="preserve">
+    <value>إضافة اشتراك</value>
+  </data>
+  <data name="AlreadySubscribed" xml:space="preserve">
+    <value>الطالب مشترك بالفعل في هذه الدورة تدريبية</value>
+  </data>
+  <data name="SubscriptionAssignedSuccessfully" xml:space="preserve">
+    <value>تم إضافة الاشتراك بنجاح</value>
+  </data>
+  <data name="DurationInMonths" xml:space="preserve">
+    <value>مدة الاشتراك (بالأشهر)</value>
+  </data>
+  <data name="Range" xml:space="preserve">
+    <value>يجب أن تكون القيمة بين {1} و {2}</value>
+  </data>
+  <data name="SelectVideo" xml:space="preserve">
+    <value>اختيار الفيديو</value>
+  </data>
+  <data name="CannotDeleteCourseWithSubscriptions" xml:space="preserve">
+    <value>لا يمكن حذف الدورة تدريبية لأنها تحتوي على اشتراكات.</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>تم رفض الوصول!</value>
+  </data>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>ليس لديك صلاحية للوصول إلى هذا المورد</value>
+  </data>
+  <data name="TryAgainLater" xml:space="preserve">
+    <value>الرجاء المحاولة لاحقًا</value>
+  </data>
+  <data name="GoToHomepage" xml:space="preserve">
+    <value>العودة إلى الصفحة الرئيسية</value>
+  </data>
+  <data name="PageNotFound" xml:space="preserve">
+    <value>الصفحة غير موجودة</value>
+  </data>
+  <data name="ReturnHome" xml:space="preserve">
+    <value>العودة إلى الصفحة الرئيسية</value>
+  </data>
+  <data name="NotFoundMessage" xml:space="preserve">
+    <value>عذراً، الصفحة التي تبحث عنها غير موجودة</value>
+  </data>
+  <data name="UnexpectedErrorMessage" xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>خطأ غير متوقع</value>
+  </data>
+  <data name="PleaseWait" xml:space="preserve">
+    <value>الرجاء الانتظار...</value>
+  </data>
+  <data name="ContentTitle" xml:space="preserve">
+    <value>عنوان المحتوى</value>
+  </data>
+  <data name="ClickToShowLocation" xml:space="preserve">
+    <value>اضغط لعرض الموقع</value>
+  </data>
+  <data name="TheTarget" xml:space="preserve">
+    <value>الفئة المستهدفة</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>الصفحة الرئيسية</value>
+  </data>
+  <data name="Hello" xml:space="preserve">
+    <value>مرحبا</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="TheLatestCourses" xml:space="preserve">
+    <value>أحدث الدورات المضافة</value>
+  </data>
+  <data name="Latest5Courses" xml:space="preserve">
+    <value>أحدث 5 دورات</value>
+  </data>
+  <data name="AllCourses" xml:space="preserve">
+    <value>جميع الدورات</value>
+  </data>
+  <data name="NoCoursesAvailableAtTheMoment" xml:space="preserve">
+    <value>لا توجد دورات تدريبية متوفرة حالياً</value>
+  </data>
+  <data name="YouHave" xml:space="preserve">
+    <value>لديك</value>
+  </data>
+  <data name="AwaitingPaymentConfirmation." xml:space="preserve">
+    <value> بانتظار تأكيد الدفع.</value>
+  </data>
+  <data name="PleaseConfirmToEnsureTimelyActivationOfSubscriptions" xml:space="preserve">
+    <value>يرجى التأكيد لضمان تفعيل الاشتراكات في الوقت المناسب</value>
+  </data>
+  <data name="ViewSubscriptions" xml:space="preserve">
+    <value>عرض الاشتراكات</value>
+  </data>
+  <data name="EveryNewDayIsAnOpportunityToAchieveANewGoal." xml:space="preserve">
+    <value>كل يوم جديد هو فرصة لتحقيق هدف جديد.</value>
+  </data>
+  <data name="WithYourLeadership,SuccessesBegin." xml:space="preserve">
+    <value>بإدارتك تبدأ النجاحات.</value>
+  </data>
+  <data name="ASuccessfulLeaderSeesOpportunities,NotObstacles." xml:space="preserve">
+    <value>القائد الناجح يرى الفرص لا العقبات.</value>
+  </data>
+  <data name="EveryDecisionYouMakeMakesADifferenceInAStudent'sLife." xml:space="preserve">
+    <value>كل قرار منك يصنع فرقًا في حياة طالب.</value>
+  </data>
+  <data name="TowardsABetterAcademicFuture..WeWorkTogether." xml:space="preserve">
+    <value>نحو مستقبل أكاديمي أفضل.. نعمل معًا.</value>
+  </data>
+  <data name="HelloWithComma" xml:space="preserve">
+    <value>مرحبًا،</value>
+  </data>
+  <data name="Subscription_2" xml:space="preserve">
+    <value>اشتراكين</value>
+  </data>
+  <data name="Subscription" xml:space="preserve">
+    <value>اشتراك</value>
+  </data>
+  <data name="Teacher" xml:space="preserve">
+    <value>المدرس</value>
+  </data>
+  <data name="AddressType" xml:space="preserve">
+    <value>نوع العنوان</value>
+  </data>
+  <data name="YouMustSelectCountry" xml:space="preserve">
+    <value>يجب اختيار الدولة للمدينة</value>
+  </data>
+  <data name="CountryOfCity" xml:space="preserve">
+    <value>الدولة (للمدينة)</value>
+  </data>
+  <data name="CountriesAndCities" xml:space="preserve">
+    <value>الدول و المدن</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>الدولة</value>
+  </data>
+  <data name="AddNewPlace" xml:space="preserve">
+    <value>إضافة دولة أو مدينة جديدة</value>
+  </data>
+  <data name="EditPlace" xml:space="preserve">
+    <value>تعديل دولة أو مدينة</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>المدرسة</value>
+  </data>
+  <data name="PhoneConfirmedSuccessfully" xml:space="preserve">
+    <value>تم تأكيد رقم الهاتف بنجاح</value>
+  </data>
+  <data name="PhoneUnconfirmedSuccessfully" xml:space="preserve">
+    <value>تم إلغاء تأكيد رقم الهاتف</value>
+  </data>
+  <data name="Notif_AdminRejectedYourPayment" xml:space="preserve">
+    <value>لقد تم رفض الدفعة من قبل إدارة الأكاديمية. للاستفسار يرجى التواصل مع الإدارة</value>
+  </data>
+  <data name="Notif_NewSubscription" xml:space="preserve">
+    <value>تم تفعيل اشتراك جديد</value>
+  </data>
+  <data name="Notif_SubscriptionToCourseActivated" xml:space="preserve">
+    <value>تم تفعيل اشتراكك في الدورة تدريبية {0}</value>
+  </data>
+  <data name="Notif_SubscriptionToCourseCancelled" xml:space="preserve">
+    <value>تم إلغاء اشتراكك في الدورة تدريبية {0}</value>
+  </data>
+  <data name="Notif_SubscriptionCancelled" xml:space="preserve">
+    <value>تم إلغاء الاشتراك</value>
+  </data>
+  <data name="Notif_NewLessonAdded" xml:space="preserve">
+    <value>تم إضافة درس جديد</value>
+  </data>
+  <data name="Notif_NewExamAdded" xml:space="preserve">
+    <value>هناك اختبار دراسي</value>
+  </data>
+  <data name="Notif_NewExamAddedToCourse" xml:space="preserve">
+    <value>تم إضافة اختبار جديد للدورة تدريبية {0}</value>
+  </data>
+  <data name="Notif_NewLessonAddedToCourse" xml:space="preserve">
+    <value>تم إضافة درس جديد للدورة تدريبية {0}</value>
+  </data>
+  <data name="UploadViaYouTubeStudio" xml:space="preserve">
+    <value>رفع يدوي إلى استديو YouTube</value>
+  </data>
+  <data name="Places" xml:space="preserve">
+    <value>الدول والمدن</value>
+  </data>
+  <data name="YouDoNotHavePermissionToViewThisPage" xml:space="preserve">
+    <value>ليس لديك صلاحيات لعرض هذه الصفحة</value>
+  </data>
+  <data name="ContentNotFound" xml:space="preserve">
+    <value>المحتوى غير موجود</value>
+  </data>
+  <data name="VideoNote_Header" xml:space="preserve">
+    <value>ملاحظة حول رفع الفيديوهات</value>
+  </data>
+  <data name="VideoNote_LargeFileParagraph" xml:space="preserve">
+    <value>إذا كان حجم الفيديو كبيرًا، يُفضّل رفعه مباشرة عبر &lt;strong&gt;استوديو يوتيوب&lt;/strong&gt; مع ضرورة اختيار مستوى العرض &lt;strong&gt;"غير مدرج"&lt;/strong&gt;، ثم نسخ رابط الفيديو ولصقه هنا يدويًا.</value>
+  </data>
+  <data name="VideoNote_SmallFileParagraph" xml:space="preserve">
+    <value>أما خيار &lt;strong&gt;الرفع المباشر&lt;/strong&gt; من خلال النظام، فيُناسب الفيديوهات الصغيرة التي يقل حجمها عن &lt;strong&gt;100 ميغابايت&lt;/strong&gt;.</value>
+  </data>
+  <data name="WhatsAppSupport" xml:space="preserve">
+    <value>رقم واتساب للدعم الفني</value>
+  </data>
+  <data name="InsertWhatsAppNumberWithoutPlus" xml:space="preserve">
+    <value>يرجى إدخال رقم الواتساب مع المقدمة الدولية بدون إشارة</value>
+  </data>
+  <data name="Example" xml:space="preserve">
+    <value>مثال</value>
+  </data>
+  <data name="InvalidPhoneNumberFormat" xml:space="preserve">
+    <value>يرجى إدخال رقم الهاتف بصيغة صحيحة.</value>
+  </data>
+  <data name="CurrentWhatsAppSupportLinkToCheck" xml:space="preserve">
+    <value>رابط واتساب الرقم الحالي للتأكد</value>
+  </data>
+  <data name="ChooseIsFreeContentOrSubscriptionRequired" xml:space="preserve">
+    <value>قم باختيار إذا كان المحتوى مجاني أم يتطلب اشتراك</value>
+  </data>
+  <data name="IsFreeContent" xml:space="preserve">
+    <value>هل المحتوى مجاني؟</value>
+  </data>
+  <data name="WelcomeToIqraaAcademy" xml:space="preserve">
+    <value>مرحباً بك في أكاديمية اقرأ</value>
+  </data>
+  <data name="NoPermissionToViewPage" xml:space="preserve">
+    <value>لا تتوفر لديك حالياً صلاحيات لعرض محتوى هذه الشاشة.</value>
+  </data>
+  <data name="UseSidebarToNavigate" xml:space="preserve">
+    <value>يمكنك استخدام القائمة الجانبية للوصول إلى الصفحات المتاحة لك. </value>
+  </data>
+  <data name="DisplayLevel" xml:space="preserve">
+    <value>مستوى العرض</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>مجاني</value>
+  </data>
+  <data name="SubscriptionRequired" xml:space="preserve">
+    <value>باشتراك</value>
+  </data>
+  <data name="VideoLinkNote" xml:space="preserve">
+    <value>قم برفع الفيديو الذي تم اختياره. سوف يتم لصق رابط الفيديو في حقل الإدخال بشكل تلقائي بعد انتهاء رفعه.</value>
+  </data>
+  <data name="AcademyFacebookLink" xml:space="preserve">
+    <value>رابط فيسبوك الأكاديمية</value>
+  </data>
+  <data name="AcademyInstagramLink" xml:space="preserve">
+    <value>رابط انستغرام الأكاديمية</value>
+  </data>
+  <data name="AcademyTelegramLink" xml:space="preserve">
+    <value>رابط تيليغرام الأكاديمية</value>
+  </data>
+  <data name="AcademyYouTubeChannelLink" xml:space="preserve">
+    <value>رابط قناة يوتيوب الأكاديمية</value>
+  </data>
+  <data name="PaymentCannotRejectUnlessAwaitingReviewOrPaid" xml:space="preserve">
+    <value>لا يمكن رفض دفعة ليست قيد المراجعة او مدفوعة</value>
+  </data>
+  <data name="Notif_PaymentRejected" xml:space="preserve">
+    <value>تم رفض الدفعة</value>
+  </data>
+  <data name="Notif_SubscriptionActivated" xml:space="preserve">
+    <value>تم تفعيل الاشتراك</value>
+  </data>
+  <data name="SubscriptionsIndefinite" xml:space="preserve">
+    <value>اشتراكات</value>
+  </data>
+  <data name="AdImageHint" xml:space="preserve">
+    <value>يُفضّل مقاس 350×154 بكسل</value>
+  </data>
+  <data name="CannotDeleteCategoryWithCourses" xml:space="preserve">
+    <value>لا يمكن حذف التصنيف لأنها تحتوي على دورات تدريبية</value>
+  </data>
+  <data name="CannotDeleteModuleWithContents" xml:space="preserve">
+    <value>لا يمكن حذف الوحدة التدريبية لأنها تحتوي على محتويات</value>
+  </data>
+  <data name="ToggleActivation" xml:space="preserve">
+    <value>تفعيل أو إلغاء تفعيل</value>
+  </data>
+  <data name="TogglePhoneConfirmation" xml:space="preserve">
+    <value>تأكيد أو إلغاء تأكيد رقم هاتف</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="ConfirmOrRejectTransferProof" xml:space="preserve">
+    <value>تأكيد أو رفض إثبات تحويل</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="ViewAcademyInformation" xml:space="preserve">
+    <value>عرض معلومات الأكاديمية</value>
+  </data>
+  <data name="EditAcademyInformation" xml:space="preserve">
+    <value>تعديل معلومات الأكاديمية</value>
+  </data>
+  <data name="AuthorizeYoutube" xml:space="preserve">
+    <value>توثيق قناة اليوتيوب</value>
+  </data>
+  <data name="EnablePayment" xml:space="preserve">
+    <value>تفعيل الدفع</value>
+  </data>
+  <data name="InvalidAccountType" xml:space="preserve">
+    <value>نوع الحساب غير صالح</value>
+  </data>
+  <data name="UserAlreadyExists" xml:space="preserve">
+    <value>المستخدم موجود بالفعل</value>
+  </data>
+  <data name="FalidSendEmail" xml:space="preserve">
+    <value>فشل إرسال البريد الإلكتروني. يُرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="EmailNotconfirmed" xml:space="preserve">
+    <value>يرجى تأكيد البريد الإلكتروني </value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value> نسيت كلمة السر؟</value>
+  </data>
+  <data name="ForgotPasswordInstructions" xml:space="preserve">
+    <value>أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.</value>
+  </data>
+  <data name="SendResetLink" xml:space="preserve">
+    <value>إرسال رابط الاستعادة</value>
+  </data>
+  <data name="ResetLinkSent" xml:space="preserve">
+    <value>تم ارسال ايميل التحقق بنجاح</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="ResetPasswordDescription" xml:space="preserve">
+    <value>اختر كلمة مرور جديدة للحفاظ على أمان حسابك.</value>
+  </data>
+  <data name="PasswordResetSuccess" xml:space="preserve">
+    <value>تمت إعادة تعيين كلمة المرور بنجاح.</value>
+  </data>
+  <data name="ReturnToLogin" xml:space="preserve">
+    <value>العودة لتسجيل الدخول</value>
+  </data>
+  <data name="ResetPasswordEmailSubject" xml:space="preserve">
+    <value>إعادة تعيين كلمة مرور ون لاين أكاديمي</value>
+  </data>
+  <data name="ResetPasswordEmailBody" xml:space="preserve">
+    <value>&lt;!DOCTYPE html&gt;
+&lt;html dir='rtl' lang='ar'&gt;
+&lt;head&gt;
+    &lt;meta charset='utf-8'&gt;
+    &lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;
+&lt;/head&gt;
+&lt;body style='margin: 0; padding: 0; font-family: ""Segoe UI"", Tahoma, Arial, sans-serif; background-color: #f4f4f5; direction: rtl;'&gt;
+    &lt;table role='presentation' style='width: 100%; border-collapse: collapse;'&gt;
+        &lt;tr&gt;
+            &lt;td align='center' style='padding: 40px 0;'&gt;
+                &lt;table role='presentation' style='width: 600px; max-width: 100%; border-collapse: collapse; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);'&gt;
+                    &lt;!-- Header --&gt;
+                    &lt;tr&gt;
+                        &lt;td style='padding: 40px 40px 30px; text-align: center; border-bottom: 1px solid #e5e7eb;'&gt;
+                            &lt;h1 style='margin: 0; color: #111827; font-size: 24px; font-weight: 600;'&gt;إعادة تعيين كلمة المرور&lt;/h1&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    
+                    &lt;!-- Body --&gt;
+                    &lt;tr&gt;
+                        &lt;td style='padding: 40px;'&gt;
+                            &lt;p style='margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 24px;'&gt;
+                                لقد تلقينا طلباً لإعادة تعيين كلمة المرور الخاصة بك. إذا قمت بهذا الطلب، انقر على الزر أدناه لإنشاء كلمة مرور جديدة.
+                            &lt;/p&gt;
+                            
+                            &lt;p style='margin: 0 0 30px; color: #6b7280; font-size: 14px; line-height: 20px;'&gt;
+                                ستنتهي صلاحية هذا الرابط خلال ساعة واحدة لأغراض أمنية.
+                            &lt;/p&gt;
+                            
+                            &lt;!-- Button --&gt;
+                            &lt;table role='presentation' style='width: 100%; border-collapse: collapse;'&gt;
+                                &lt;tr&gt;
+                                    &lt;td align='center' style='padding: 0;'&gt;
+                                        &lt;a href='{0}' 
+                                           style='display: inline-block; padding: 14px 32px; background-color: #3b82f6; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 500; font-size: 16px;'&gt;
+                                            إعادة تعيين كلمة المرور
+                                        &lt;/a&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                            
+                            &lt;!-- Alternative Link --&gt;
+                            &lt;p style='margin: 30px 0 0; color: #6b7280; font-size: 13px; line-height: 20px;'&gt;
+                                إذا لم يعمل الزر، انسخ هذا الرابط والصقه في متصفحك:
+                            &lt;/p&gt;
+                            &lt;p style='margin: 8px 0 0; word-break: break-all; direction: ltr;'&gt;
+                                &lt;a href='{0}' 
+                                   style='color: #3b82f6; text-decoration: none; font-size: 13px;'&gt;
+                                    {0}
+                                &lt;/a&gt;
+                            &lt;/p&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    
+                    &lt;!-- Security Notice --&gt;
+                    &lt;tr&gt;
+                        &lt;td style='padding: 30px 40px; background-color: #fef3c7; border-radius: 0;'&gt;
+                            &lt;p style='margin: 0; color: #92400e; font-size: 14px; line-height: 20px; font-weight: 500;'&gt;
+                                ⚠️ تنبيه أمني
+                            &lt;/p&gt;
+                            &lt;p style='margin: 8px 0 0; color: #78350f; font-size: 13px; line-height: 20px;'&gt;
+                                إذا لم تطلب إعادة تعيين كلمة المرور، يرجى تجاهل هذا البريد الإلكتروني أو الاتصال بالدعم إذا كانت لديك مخاوف. لن تتغير كلمة المرور الخاصة بك ما لم تنقر على الرابط أعلاه وتنشئ كلمة مرور جديدة.
+                            &lt;/p&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    
+                    &lt;!-- Footer --&gt;
+                    &lt;tr&gt;
+                        &lt;td style='padding: 30px 40px; background-color: #f9fafb; border-top: 1px solid #e5e7eb; border-radius: 0 0 8px 8px;'&gt;
+                            &lt;p style='margin: 0; color: #9ca3af; font-size: 12px; line-height: 18px;'&gt;
+                                لأسباب أمنية، ستنتهي صلاحية هذا الرابط خلال ساعة واحدة.
+                            &lt;/p&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</value>
+  </data>
+  <data name="InvalidResetPasswordToken" xml:space="preserve">
+    <value>رابط إعادة التعيين غير صالح أو منتهي الصلاحية.</value>
+  </data>
+  <data name="DoNotHaveAccount" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
+  <data name="SignUp" xml:space="preserve">
+    <value>انشاء حساب</value>
+  </data>
+  <data name="your_dashboard" xml:space="preserve">
+    <value>لوحة التحكم الخاصة بك</value>
+  </data>
+  <data name="IWantToLearn" xml:space="preserve">
+    <value>أريد أن أتعلم</value>
+  </data>
+  <data name="IWantToTeach" xml:space="preserve">
+    <value>أريد أن أُدرّس</value>
+  </data>
+  <data name="PasswordHint" xml:space="preserve">
+    <value>استخدم 8 أحرف او اكثر مع مزيج من الحروف والارقام والرموز</value>
+  </data>
+  <data name="AlreadyHaveAccount" xml:space="preserve">
+    <value>هل لديك حساب بالفعل؟</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>الايميل غير صالح</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>كلمة المرور غير متطابقة</value>
+  </data>
+  <data name="ConfirmationEmailBody" xml:space="preserve">
+    <value>&lt;!DOCTYPE html&gt;
+&lt;html dir='rtl' lang='ar'&gt;
+&lt;head&gt;
+    &lt;meta charset='utf-8'&gt;
+    &lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;
+&lt;/head&gt;
+&lt;body style='margin: 0; padding: 0; font-family: ""Segoe UI"", Tahoma, Arial, sans-serif; background-color: #f4f4f5; direction: rtl;'&gt;
+    &lt;table role='presentation' style='width: 100%; border-collapse: collapse;'&gt;
+        &lt;tr&gt;
+            &lt;td align='center' style='padding: 40px 0;'&gt;
+                &lt;table role='presentation' style='width: 600px; max-width: 100%; border-collapse: collapse; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);'&gt;
+                    &lt;!-- Header --&gt;
+                    &lt;tr&gt;
+                        &lt;td style='padding: 40px 40px 30px; text-align: center; border-bottom: 1px solid #e5e7eb;'&gt;
+                            &lt;h1 style='margin: 0; color: #111827; font-size: 24px; font-weight: 600;'&gt;تأكيد عنوان بريدك الإلكتروني&lt;/h1&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    
+                    &lt;!-- Body --&gt;
+                    &lt;tr&gt;
+                        &lt;td style='padding: 40px;'&gt;
+                            &lt;p style='margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 24px;'&gt;
+                                شكراً لتسجيلك! لإكمال التسجيل والبدء باستخدام حسابك، يرجى تأكيد عنوان بريدك الإلكتروني.
+                            &lt;/p&gt;
+                            
+                            &lt;p style='margin: 0 0 30px; color: #6b7280; font-size: 14px; line-height: 20px;'&gt;
+                                انقر على الزر أدناه للتحقق من بريدك الإلكتروني:
+                            &lt;/p&gt;
+                            
+                            &lt;!-- Button --&gt;
+                            &lt;table role='presentation' style='width: 100%; border-collapse: collapse;'&gt;
+                                &lt;tr&gt;
+                                    &lt;td align='center' style='padding: 0;'&gt;
+                                        &lt;a href='{0}' 
+                                           style='display: inline-block; padding: 14px 32px; background-color: #3b82f6; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 500; font-size: 16px; transition: background-color 0.2s;'&gt;
+                                            تأكيد البريد الإلكتروني
+                                        &lt;/a&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                            
+                            &lt;!-- Alternative Link --&gt;
+                            &lt;p style='margin: 30px 0 0; color: #6b7280; font-size: 13px; line-height: 20px;'&gt;
+                                إذا لم يعمل الزر، انسخ هذا الرابط والصقه في متصفحك:
+                            &lt;/p&gt;
+                            &lt;p style='margin: 8px 0 0; word-break: break-all; direction: ltr;'&gt;
+                                &lt;a href='{0}' 
+                                   style='color: #3b82f6; text-decoration: none; font-size: 13px;'&gt;
+                                    {0}
+                                &lt;/a&gt;
+                            &lt;/p&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    
+                    &lt;!-- Footer --&gt;
+                    &lt;tr&gt;
+                        &lt;td style='padding: 30px 40px; background-color: #f9fafb; border-top: 1px solid #e5e7eb; border-radius: 0 0 8px 8px;'&gt;
+                            &lt;p style='margin: 0; color: #6b7280; font-size: 13px; line-height: 20px;'&gt;
+                                إذا لم تقم بإنشاء حساب، يمكنك تجاهل هذا البريد الإلكتروني بأمان.
+                            &lt;/p&gt;
+                         &lt;p style='margin: 0; color: #9ca3af; font-size: 12px; line-height: 18px;'&gt;
+                                OnLine Academy.
+                            &lt;/p&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>قم بتأكيد بريدك الإلكتروني</value>
+  </data>
+  <data name="DidNotReceiveEmail" xml:space="preserve">
+    <value>لم يصلك بريد إلكتروني؟</value>
+  </data>
+  <data name="EmailAlreadyConfirmed" xml:space="preserve">
+    <value>تم تأكيد البريد الإلكتروني بالفعل.</value>
+  </data>
+  <data name="EnterEmailToResend" xml:space="preserve">
+    <value>أدخل بريدك الإلكتروني لإعادة إرسال رابط التحقق.</value>
+  </data>
+  <data name="ResendVerificationEmail" xml:space="preserve">
+    <value>إعادة إرسال رابط التحقق</value>
+  </data>
+  <data name="SkipForNow" xml:space="preserve">
+    <value>تخطي الآن</value>
+  </data>
+  <data name="VerificationEmailResent" xml:space="preserve">
+    <value>تم إرسال رسالة التحقق مرة أخرى. يرجى التحقق من بريدك.</value>
+  </data>
+  <data name="VerifyEmailDescription" xml:space="preserve">
+    <value>لقد أرسلنا رسالة تحقق إلى بريدك الإلكتروني. يرجى فتح الرسالة والنقر على الرابط لتفعيل حسابك.</value>
+  </data>
+  <data name="VerifyEmailHeading" xml:space="preserve">
+    <value>تحقق من بريدك الإلكتروني</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>{0} : حقل مطلوب</value>
+  </data>
+  <data name="ReSend" xml:space="preserve">
+    <value>ارسل ايميل جديد</value>
+  </data>
+  <data name="Teachers" xml:space="preserve">
+    <value>المدرسين</value>
+  </data>
+  <data name="TeacherResumes" xml:space="preserve">
+    <value>السيرة الذاتية للمدرس</value>
+  </data>
+  <data name="InternalServerError" xml:space="preserve">
+    <value>حدث خطأ بالخادم </value>
+  </data>
+  <data name="PhoneNumberAlreadyExists" xml:space="preserve">
+    <value>رقم الهاتف موجود بالفعل</value>
+  </data>
+  <data name="WrongAccountTypeLogin" xml:space="preserve">
+    <value>خطأ في نوع الحساب المسجل</value>
+  </data>
+  <data name="TermsAndConditions" xml:space="preserve">
+    <value>الشروط والأحكام</value>
+  </data>
+</root>

@@ -1,0 +1,154 @@
+@using System.Globalization
+@using Infrastructre.MvcResources
+@{
+	ViewData["Title"] = Global.VerifyEmailHeading;
+	var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+	Layout = null;
+}
+<!DOCTYPE html>
+
+<html lang="@(isRtl ? "ar" : "en")" direction="@(isRtl ? "rtl" : "ltr")" dir="@(isRtl ? "rtl" : "ltr")"
+	style="direction: @(isRtl ? "rtl" : "ltr")">
+<!--begin::Head-->
+
+<head>
+	<base href="../../../">
+	<title>@ViewData["Title"] | OneLine Academy</title>
+	<meta charset="utf-8" />
+	<meta name="description" content="Best OneLine Academy eLearning paltform" />
+	<meta name="keywords" content="OneLine Academy, lessons, Gaza, SignIn" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="@ViewData["Title"]" />
+	<meta property="og:site_name" content="OneLine Academy" />
+	<link rel="shortcut icon" href="FaviconLogo.png" />
+	<!--begin::Fonts-->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+	<!--end::Fonts-->
+	<!--begin::Global Stylesheets Bundle(used by all pages)-->
+	@if (isRtl)
+	{
+		<link href="assets/plugins/global/plugins.bundle.rtl.css" rel="stylesheet" type="text/css" />
+		<link href="assets/css/style.bundle.rtl.css" rel="stylesheet" type="text/css" />
+	}
+	else
+	{
+		<link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+		<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+	}
+	<!--end::Global Stylesheets Bundle-->
+	<link href="assets/css/custom.css" rel="stylesheet" type="text/css" />
+
+</head>
+<!--end::Head-->
+<!--begin::Body-->
+<!--begin::Body-->
+
+<body id="kt_body" class="auth-bg">
+	<!--begin::Main-->
+	<input type="email" name="Email" hidden
+		   class="form-control form-control-lg"
+		   value="@ViewBag.RegisteredEmail" autocomplete="email"
+		   required />
+	<!--begin::Root-->
+	<div class="d-flex flex-column flex-root">
+		<!--begin::Authentication - Signup Verify Email -->
+		<div class="d-flex flex-column flex-column-fluid">
+			<!--begin::Content-->
+			<div class="d-flex flex-column flex-column-fluid text-center p-10 py-lg-15">
+				<!--begin::Logo-->
+				<a href="/" class="mb-10 pt-lg-10">
+					<img alt="Logo" src="Logo.png" class="h-60px mb-1">
+				</a>
+				<!--end::Logo-->
+				<!--begin::Wrapper-->
+				<div class="pt-lg-10 mb-10">
+					<!--begin::Logo-->
+					<h1 class="fw-bolder fs-2qx text-gray-800 mb-7">@Global.VerifyEmailHeading</h1>
+					<!--end::Logo-->
+					<!--begin::Message-->
+					<div class="fs-3 fw-bold text-muted mb-10">
+						@Global.VerifyEmailDescription
+					</div>
+					<!--end::Message-->
+					<!--begin::Action-->
+					<div class="text-center mb-10">
+						<a href="Account/login"
+							class="btn btn-lg btn-primary fw-bolder">@Global.SkipForNow</a>
+					</div>
+					<!--end::Action-->
+					<!--begin::Action-->
+					<div class="fs-5">
+						<span class="fw-bold text-gray-700">@Global.DidNotReceiveEmail</span>
+						<a asp-controller="Account" asp-action="ResendVerificationEmail" asp-route-email="@TempData["RegisteredEmail"]">@Global.ReSend</a>
+					</div>
+					<!--end::Action-->
+				</div>
+				<!--end::Wrapper-->
+				<!--begin::Illustration-->
+				<div class="d-flex flex-row-auto bgi-no-repeat bgi-position-x-center bgi-size-contain bgi-position-y-bottom min-h-100px min-h-lg-350px"
+					style="background-image: url(assets/media/illustrations/sketchy-1/17.png"></div>
+				<!--end::Illustration-->
+			</div>
+			<!--end::Content-->
+			@* <!--begin::Footer-->
+			<div class="d-flex flex-center flex-column-auto p-10">
+				<!--begin::Links-->
+				<div class="d-flex align-items-center fw-bold fs-6">
+					<a href="https://keenthemes.com" class="text-muted text-hover-primary px-2">About</a>
+					<a href="mailto:support@keenthemes.com" class="text-muted text-hover-primary px-2">Contact</a>
+					<a href="https://1.envato.market/EA4JP" class="text-muted text-hover-primary px-2">Contact Us</a>
+				</div>
+				<!--end::Links-->
+			</div>
+			<!--end::Footer--> *@
+		</div>
+		<!--end::Authentication - Signup Verify Email-->
+	</div>
+	<!--end::Root-->
+	<!--end::Main-->
+
+	<!--begin::Javascript-->
+	<script>var hostUrl = "assets/";</script>
+
+	<!--begin::Global Javascript Bundle(mandatory for all pages)-->
+	<script src="/assets/plugins/global/plugins.bundle.js"></script>
+	<script src="/assets/js/scripts.bundle.js"></script>
+	<script src="/assets/js/toastroptions.js"></script>
+	<!--end::Global Javascript Bundle-->
+	@if (isRtl)
+	{
+		<script src="/js/General/Messages_ar.js"></script>
+	}
+	else
+	{
+		<script src="/js/General/Messages_en.js"></script>
+	}
+	<script src="/js/General/connectiontoaster.js"></script>
+
+	@if (TempData["ErrorMessage"] != null)
+	{
+		<script>
+			toastr.error(Messages.AlertMessage, '@TempData["ErrorMessage"]');
+		</script>
+	}
+	@if (ViewBag.ErrorMessage != null)
+	{
+		<script>
+			toastr.error(Messages.AlertMessage, '@ViewBag.ErrorMessage');
+		</script>
+	}
+	@if (ViewBag.Message != null)
+	{
+		<script>
+			toastr.success(Messages.SuccessMessage, '@ViewBag.Message');
+		</script>
+	}
+
+
+
+	<!--end::Javascript-->
+	</div>
+
+</body>
